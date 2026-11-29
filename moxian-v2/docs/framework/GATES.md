@@ -7,7 +7,9 @@
 
 放行只看两件事：本次变更的功能点都已实现，全量测试（单元、集成、端到端，含存量用例）全部通过。单元与集成覆盖率各不低于 95%，以覆盖率报告为准。文档齐备与否不参与放行判定，也没有 G-01 至 G-14 之类的检查项。
 
-各角色对自己产物自证：产物落盘、证据路径可打开，即由 owner 置「已完成」。项目经理在 `docs/process/FLOW-POINTS.md` 落台账状态，收口时汇总一份四节验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`。没有验收角色，没有第二人签字，没有 SIGN 表。
+各角色对自己产物自证：产物落盘、证据路径可打开，即由 owner 置「已完成」。流程点状态写在 `specs/changes/<CHG-ID>/flow-points.md`；变更状态只在 `specs/INDEX.md` 一行里记。
+
+验收评审全部 spec 与契约、写一份四节验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 并写最终验收结论，没有第二人签字，没有 SIGN 表。
 
 ## 2 保留的脚本
 
@@ -29,9 +31,9 @@
 
 | 脚本 | 归档原因 |
 |---|---|
-| `check-gates.mjs` | 检查 spec.md、tasks.md、test-plan.md、evidence.md、五列契约索引与任务卡，这些对象都已废止 |
+| `check-gates.mjs` | 检查 spec.md、tasks.md、test-plan.md、evidence.md 与五列契约索引，这些对象都已废止 |
 | `check-contract.mjs` | 检查五列契约表与契约索引，v2.1 由角色 spec 的类型、接口签名与测试承担契约 |
-| `check-evidence.mjs` | 检查证据索引、判定人与任务卡关联，v2.1 证据只写进验收报告第 2 节的产物路径 |
+| `check-evidence.mjs` | 检查证据索引与判定人关联，v2.1 证据只写进验收报告第 2 节的产物路径 |
 | `check-matrix-coverage.mjs` | 检查 GATES.md 的门禁矩阵与 MX-G-59，v2.1 不设门禁矩阵 |
 
 ## 4 与历史文档的关系

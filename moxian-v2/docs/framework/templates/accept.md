@@ -1,5 +1,5 @@
 <!--
-用法：验收报告，每个变更一份，由项目经理在收口阶段写，路径 docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md；技术债为 docs/testing/ACCEPT-DEBT-<NNN>-<YYYYMMDD>.md。
+用法：验收报告，每个变更一份，由验收在收口阶段写，路径 docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md；技术债为 docs/testing/ACCEPT-DEBT-<NNN>-<YYYYMMDD>.md。
 四节，不设行数上限；第 1 节按功能点分小节，一次变更有多个功能点仍是一份报告，长度随功能点数量走。
 只写本次变更的功能点，存量功能不复查，不复述规范清单。
 第 2 节只写程序产物的路径或链接与汇总判定两项，测试数字由程序产物自己说明，本报告不抄录；产物取全量执行，存量用例失败即不通过。

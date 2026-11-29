@@ -220,7 +220,7 @@
 
 **S-093 writing-plans 技能** 在计划头部写目标、架构、技术栈、约束与评审重点，每个任务写文件、接口与五步，最后做五项自检。采纳，因为每步一个可检查结果同 20 分钟步长、检查点七项同构。落到第 7 章 MX-7-04 与第 8 章 MX-8-11。（sources/skills.md 第 15 节 superpowers · writing-plans）
 
-**S-094 brainstorming 技能** 要求先做设计文档再写代码，设计未批准不进入实现，批准要明确语句，“听起来不错”不算。改造后采纳，因为可映射为契约冻结前不开工，批准靠人不能脚本化。落到第 5 章 MX-5-20 与第 6 章 MX-6-09。（sources/skills.md 第 16 节 superpowers · brainstorming）
+**S-094 brainstorming 技能** 要求先做设计文档再写代码，设计未批准不进入实现，批准要明确语句，“听起来不错”不算。改造后采纳，因为可映射为契约完成前不开工，批准靠人不能脚本化。落到第 5 章 MX-5-20 与第 6 章 MX-6-09。（sources/skills.md 第 16 节 superpowers · brainstorming）
 
 **S-095 requesting-code-review 技能** 用固定提交区间发起审查，输出分优点、问题与结论，问题再分重要与次要。采纳，因为固定区间与三段输出可作审查记录格式。落到第 10 章 MX-10-06 与第 11 章 MX-11-04。（sources/skills.md 第 17 节 superpowers · requesting-code-review）
 

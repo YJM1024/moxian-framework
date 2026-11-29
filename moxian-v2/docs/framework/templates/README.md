@@ -6,7 +6,7 @@
 
 变更 spec 写入 `specs/changes/<CHG-ID>/`，长期 spec 写入 `specs/contract/<域代码>/`，验收报告与复盘写入 `docs/testing/` 与 `docs/plan/`，技术债清单写入 `docs/plan/TECH-DEBT.md`。六份 spec 模板的节标题与 `docs/framework/MOXIAN.md` 第 4 章引用的契约第 2 节逐字一致，序号、空格与标点都不得改动。
 
-每份 spec 首部八个字段固定为：变更号、类型、角色、状态、owner、日期、冻结提交、输入引用；状态只取「草稿」「已冻结」，冻结提交写 7 至 40 位十六进制或在未冻结时留空。`N/A：<理由不少于 8 字>` 只能出现在表 2-1 允许的节，第 1 节不得写 N/A；test.md 第 3、4 节无内容时写「无」。
+每份 spec 首部八个字段固定为：变更号、类型、角色、状态、owner、日期、完成依据、输入引用；状态只取「草稿」「完成」，完成依据写 7 至 40 位十六进制或在未完成时留空。`N/A：<理由不少于 8 字>` 只能出现在表 2-1 允许的节，第 1 节不得写 N/A；test.md 第 3、4 节无内容时写「无」。
 
 模板正文只放节标题与表头，填写要求写在每份文件顶部的注释里，注释不进入正文。
 
@@ -20,8 +20,8 @@
 | `spec-frontend.md` | 前端 spec，八节，第 6 节写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/frontend.md` |
 | `spec-backend.md` | 后端 spec，八节，第 6 节写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/backend.md` |
 | `spec-test.md` | 测试 spec，七节，第 6 节执行结果含两项覆盖率 | 测试 | `specs/changes/<CHG-ID>/test.md` |
-| `accept.md` | 验收报告，四节，不设行数上限，按功能点分节 | 项目经理 | `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` |
-| `RETRO.md` | 复盘，一份，不超过 40 行 | 产品（项目经理可代写） | `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md` |
+| `accept.md` | 验收报告，四节，不设行数上限，按功能点分节 | 验收 | `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` |
+| `RETRO.md` | 复盘，一份，不超过 40 行 | 产品 | `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md` |
 | `TECH-DEBT.md` | 技术债清单，编号 `DEBT-<NNN>`，架构登记与认领 | 架构 | `docs/plan/TECH-DEBT.md` |
 
 ## 3 现行模板（35）
@@ -72,7 +72,7 @@
 | `archive/review.md` | 移入 `archive/`，首行标注 v2.0 | v2.1 不设第二人签字与评审门禁，评审问题并入验收报告第 3 节 |
 | `change.md` | 原地保留，标注 v2.0 历史 | v2.1 变更包由五份角色 spec 组成，不再有变更总表 |
 | `evidence-index.md` | 原地保留，标注 v2.0 历史 | 证据并入验收报告第 2 节测试结果 |
-| `task-card.md` | 原地保留，标注 v2.0 历史 | 任务卡与 tasks.md 废止，派单由主会话消息承载 |
+| `task-card.md` | 原地保留，标注 v2.0 历史 | 任务与 tasks.md 废止，派单由项目经理的派单消息承载 |
 | `contract-table.md` | 原地保留，标注 v2.0 历史 | 五列契约表废止，契约由类型定义、接口签名与测试承担 |
 | `defect-record.md` | 原地保留，标注 v2.0 历史 | 缺陷根因写入提交信息或 issue，复现写成先失败后转绿的测试 |
 
