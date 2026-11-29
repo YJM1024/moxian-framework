@@ -7,8 +7,8 @@
 | `DESIGN.md` | 设计方案，含「怎么实施」节 |
 | `IMPLEMENT.md` | 施工记录与施工步骤 |
 | `ACCEPT.md` | v2 验收结论、红项与证据指针 |
-| `JOURNAL.md` | 冻结、批次解冻、发布与决定四类事件 |
-| `CHANGELOG.md` | 版本变化摘要，v2.1.0 条目写七角色口径，v2.2.0 条目写术语与语言规范 |
+| `JOURNAL.md` | 版本确认完成、批次启动、发布与决定四类事件 |
+| `CHANGELOG.md` | 版本变化摘要，v2.1 条目写七角色口径，v2.2.0 条目写术语与语言规范 |
 | `BACKLOG.md` | 未决与待承接事项 |
 | `ROLLBACK.md` | 回滚方案与禁止项 |
 | `ROLLBACK-DRILL.md` | 回滚演练记录 |

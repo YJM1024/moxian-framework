@@ -4,7 +4,7 @@ v2.0 模板，v2.1 起废止，仅作 v2.0 历史包对照
 
 版本：v0.3，2026-11-24。
 定位：本文件是 v2.0 派单卡的完整模板，当时按这里的字段逐项填写；v2.1 起任务由派单消息承载，不再使用本模板。
-依据：`docs/framework/MOXIAN.md` 表 3-3、表 7-4 与第 7 章、`docs/framework/ROLES.md` 第 11 节与第 12 节、`docs/framework/EFFORT.md` 第 7 节的档位粘贴行、`docs/framework/TASK-MATRIX.md` 第 2 节的派单门。
+依据：`docs/framework/MOXIAN.md` 表 3-3、表 7-4 与第 7 章、`docs/framework/ROLES.md` 的交接约定与变更记录、`docs/framework/EFFORT.md` 第 7 节的档位粘贴行、`docs/framework/TASK-MATRIX.md` 第 2 节的派单门。
 
 ## 1 基本信息
 

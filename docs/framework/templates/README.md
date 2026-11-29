@@ -1,12 +1,12 @@
 # 框架模板目录
 
-版本：v2.1.0，2026-11-27。状态：active。计数：现行 34 份，已废止 8 份（`archive/` 3 份、原地保留 5 份）。
+版本：v2.5.0，2026-11-27。状态：active。计数：现行 34 份，已废止 8 份（`archive/` 3 份、原地保留 5 份），待建 0 份，模板合计 42 份；加 `templates/README.md` 与 `archive/README.md` 两份索引，目录共 44 个文件。
 
 ## 1 使用约定
 
 变更 spec 写入 `specs/changes/<CHG-ID>/`，长期 spec 写入 `specs/contract/<域代码>/`，验收报告与复盘写入 `docs/testing/` 与 `docs/plan/`，技术债清单写入 `docs/plan/TECH-DEBT.md`。六份 spec 模板的节标题与 `docs/framework/MOXIAN.md` 第 4 章引用的契约第 2 节逐字一致，序号、空格与标点都不得改动。
 
-每份 spec 首部八个字段固定为：变更号、类型、角色、状态、owner、日期、完成依据、输入引用；状态只取「草稿」「完成」，完成依据写 7 至 40 位十六进制或在未完成时留空。`N/A：<理由不少于 8 字>` 只能出现在表 2-1 允许的节，第 1 节不得写 N/A；test.md 第 3、4 节无内容时写「无」。
+每份 spec 首部八个字段固定为：变更号、类型、角色、状态、owner、日期、完成依据、输入引用；状态只取「草稿」「完成」，完成依据写成「依据 <文件路径> 第 X、Y 节」或一句结论，未完成时留空。`N/A：<理由不少于 8 字>` 只能出现在表 2-1 允许的节，第 1 节不得写 N/A；test.md 第 3、4 节无内容时写「无」。
 
 模板正文只放节标题与表头，填写要求写在每份文件顶部的注释里，注释不进入正文。
 
@@ -14,17 +14,17 @@
 
 | 文件 | 用途 | 写者 | 落点 |
 |---|---|---|---|
-| `spec-product.md` | 产品视角 spec，七节，第 1 节点清单是全集 | 产品 | `specs/changes/<CHG-ID>/product.md` |
-| `spec-tech.md` | 技术视角 spec，七节，登记输入与技术债编号 | 架构 | `specs/changes/<CHG-ID>/tech.md` |
-| `spec-design.md` | 设计 spec，七节，登记 product.md 的 sha256 | 设计 | `specs/changes/<CHG-ID>/design.md` |
-| `spec-frontend.md` | 前端 spec，八节，第 6 节写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/frontend.md` |
-| `spec-backend.md` | 后端 spec，八节，第 6 节写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/backend.md` |
-| `spec-test.md` | 测试 spec，七节，第 6 节执行结果含两项覆盖率 | 测试 | `specs/changes/<CHG-ID>/test.md` |
+| `spec-product.md` | 产品视角 spec，三块，第 2 节点清单是全集 | 产品 | `specs/changes/<CHG-ID>/product.md` |
+| `spec-tech.md` | 技术视角 spec，三块，按 `ARC-xx` 分节，登记输入与技术债编号 | 架构 | `specs/changes/<CHG-ID>/tech.md` |
+| `spec-design.md` | 设计 spec，三块，登记 product.md 路径与版本状态 | 设计 | `specs/changes/<CHG-ID>/design.md` |
+| `spec-frontend.md` | 前端 spec，三块，收口节 3.2 写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/frontend.md` |
+| `spec-backend.md` | 后端 spec，三块，收口节 3.2 写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/backend.md` |
+| `spec-test.md` | 测试 spec，三块，收口节 3.2 执行结果含两项覆盖率 | 测试 | `specs/changes/<CHG-ID>/test.md` |
 | `accept.md` | 验收报告，四节，不设行数上限，按功能点分节 | 验收 | `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` |
-| `RETRO.md` | 复盘，一份，不超过 40 行 | 产品 | `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md` |
+| `RETRO.md` | 复盘，一份，不超过 40 行 | 验收 | `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md` |
 | `TECH-DEBT.md` | 技术债清单，编号 `DEBT-<NNN>`，架构登记与认领 | 架构 | `docs/plan/TECH-DEBT.md` |
 
-## 3 现行模板（35）
+## 3 现行模板（34）
 
 | 文件 | 用途 |
 |---|---|
@@ -78,4 +78,4 @@
 
 ## 5 计数口径
 
-现行 34 份 = 沿用 v2.0 的 25 份 + 本次新建或重写 9 份。已废止 8 份 = `archive/` 3 份 + 原地保留 5 份。`archive/` 内文件不参与名册计数之外的任何用途，只在对照 v2.0 历史包时引用，清单见 `archive/README.md`。
+现行 34 份 = 沿用 v2.0 的 25 份 + 本次新建或重写 9 份。已废止 8 份 = `archive/` 3 份 + 原地保留 5 份。待建 0 份，模板合计 42 份；加两份 README 索引，目录共 44 个文件。`archive/` 内文件不参与名册计数之外的任何用途，只在对照 v2.0 历史包时引用，清单见 `archive/README.md`。

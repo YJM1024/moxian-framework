@@ -1,16 +1,17 @@
 # 墨线框架入口
 
-框架版本以根目录 `VERSION` 为准，当前为 `v2.2.2`。本页回答四个问题：每个文件管什么，一次变更怎么走，脚本怎么用，出问题怎么回滚。
+框架版本以根目录 `VERSION` 为准，当前为 `v2.5.0`。本页回答四个问题：每个文件管什么，一次变更怎么走，脚本怎么用，出问题怎么回滚。
 
 ## 1 目录与职责
 
-框架顶层九个文件，各自只有一个职责，条文只在 `MOXIAN.md` 写一次。
+框架顶层九个文件，另有 `roles/` 目录放八个角色文件；每个文件只有一个职责，条文只在 `MOXIAN.md` 写一次。
 
 | 文件 | 职责 | 什么时候读 |
 |---|---|---|
-| `MOXIAN.md` | 九章规则册，现行 149 条，另有 20 条废止条保留原编号；讲流程点、角色、规格分层、测试、验收与回滚 | 需要规则与验收标准时 |
-| `TASK-MATRIX.md` | 八类任务与执行要求 | 任务开工前判类型 |
-| `ROLES.md` | 八个角色的可写范围、禁止事项与交接要求 | 派单、交接、自证前 |
+| `MOXIAN.md` | 九章规则册，现行 155 条，另有 20 条废止条保留原编号；讲流程点、角色、规格分层、测试、验收与回滚 | 需要规则与验收标准时 |
+| `TASK-MATRIX.md` | 八类任务与九段执行要求 | 任务开工前判类型 |
+| `ROLES.md` | 角色索引与跨角色约定；细节在 `roles/` 八个文件 | 派单、交接、自证前 |
+| `roles/` | 八个角色的目标、输入、产出、边界、完成标准、规范入口、交接与退回 | 派单与执行时 |
 | `EFFORT.md` | 四档投入与取档规则 | 派单写档位时 |
 | `GATES.md` | 自检脚本索引；框架不设门禁 | 想跑脚本自检时 |
 | `ADOPTION.md` | 存量项目迁移到 v2.1 的步骤 | 接入既有项目时 |
@@ -18,11 +19,11 @@
 | `v2/CHANGELOG.md` | 版本变更记录与差异摘要 | 升级、回滚、对外说明时 |
 | `README.md` | 本页，入口与导航 | 第一次进入框架时 |
 
-子目录八个：`v2/` 放设计、施工、日志、回滚与来源（35 份）；`adapters/` 放适配层（2 份）；`domains/` 放各域增量（4 份）；`templates/` 放模板（44 份）；`archive/` 放历史版本与归档脚本（100 份）；`appendix/` 放附录（4 份）；`absorb/` 放吸收记录（4 份）；`accept/` 放历史验收记录（24 份）。
+子目录九个：`v2/` 放设计、施工、日志、回滚与来源（35 份）；`adapters/` 放适配层（2 份）；`domains/` 放各域增量（4 份）；`templates/` 放模板（44 份）；`roles/` 放八个角色文件；`archive/` 放历史版本与归档脚本（100 份）；`appendix/` 放附录（4 份）；`absorb/` 放吸收记录（4 份）；`accept/` 放历史验收记录（24 份）。
 
 ## 2 九章与八个角色
 
-九章依次为目的与范围、术语与编号、角色与授权、流程点链、规格分层、规则格式、测试与证据、验收与发布、异常与回滚。现行 149 条，编号形如 `MXV2-4-25`；废止条保留原编号，正文写明失效原因与替代条，不复用空号。
+九章依次为目的与范围、术语与编号、角色与授权、流程点链、规格分层、规则格式、测试与证据、验收与发布、异常与回滚。全册 175 个规则位，现行 155 条、废止 20 条，编号形如 `MXV2-4-25`；废止条保留原编号，正文写明失效原因与替代条，不复用空号。
 
 八个角色是产品、设计、架构、前端、后端、测试、验收、项目经理。
 
@@ -32,15 +33,19 @@
 
 ## 3 一次变更怎么走
 
-1. 分配变更号，在 `specs/changes/<CHG-ID>/` 下按角色写 spec：产品写 `product.md`、`design.md`、`frontend.md`、`backend.md`、`test.md`，架构另写 `tech.md`。`proposal.md`、`spec.md`、`tasks.md`、`test-plan.md`、`evidence.md`、`closure.md` 不再进包。
-2. 流程点按需求、设计、架构、开发、测试五类成链，状态取未开始、进行中、已完成、阻塞、已取消，由 owner 在派单回复里报、项目经理写进 `specs/changes/<CHG-ID>/flow-points.md`，变更状态另在 `specs/INDEX.md` 一行。
-3. 开发前由设计 owner 自检并确认，完成依据写进各 spec 首部。
-4. 实现与测试阶段跑全量测试，单元与集成覆盖率各不低于 95%，以覆盖率报告为准。
-5. 收口由验收写一份四节验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`：变更集、测试结果产物路径与一行 pass/fail、问题与处置、结论两条。复盘由产品写，一份 `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md`，不超过 40 行。
+1. 受理：产品（技术视角为架构）登记变更号、`specs/INDEX.md`、类型、范围、非目标与验收层级。
+2. 写 spec 与流程点：产品写 `product.md`，设计写 `design.md`，架构写 `frontend.md` 与 `backend.md`，测试写 `test.md`；每份 spec 增「流程点、任务与派单方案」节，并写进 `specs/changes/<CHG-ID>/flow-points.md`。合并方式由写 spec 的角色决定，项目经理不改。
+3. spec 整体评审：验收逐份看一致性、验收标准可执行、前后端接口对得上，只列需修正项；结论 `无问题` 才进开发。
+4. 开发：前端与后端同时做，各写代码与单元、集成测试，两边完成才进测试。
+5. 测试执行：测试跑全量测试、端到端与真机关键路径，结果只留程序产物路径。
+6. 整体验收：验收写四节验收报告，pass 才继续，fail 退回原 owner。
+7. 复盘：验收写，一份 `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md`，不超过 40 行。
+8. 长期 spec 回写：产品写 `product.md`，设计写 `design.md`，测试写 `test.md`，架构写 `frontend.md`、`backend.md` 与 `code-map.md`；回写任务与状态进 `flow-points.md`，回写完成前不算收口。
+9. 二次验收：验收只核对回写内容、本次实现与验收报告三者一致，通过才收口。
 
 ## 4 脚本怎么用
 
-框架不设门禁，`scripts/` 只保留五个自检工具：`check-spec-language.mjs`、`check-trace.mjs`、`check-incremental-coverage.mjs`、`measure-perf.mjs`、`measure-net.mjs`。每个都能单独运行，加 `--self-test` 用内置夹具自检。退出码非 0 时由 owner 判断，不阻断发版。
+框架不设门禁，`scripts/` 只保留六个自检工具：`check-spec-language.mjs`、`check-trace.mjs`、`check-incremental-coverage.mjs`、`measure-perf.mjs`、`measure-net.mjs`、`check-prose-language.mjs`。每个都能单独运行，加 `--self-test` 用内置夹具自检。退出码非 0 时由 owner 判断，不阻断发版。
 
 v2.0 的四个门禁脚本已移到 `docs/framework/archive/scripts/`，不参与现行检查，原因见 `GATES.md` 第 3 节。
 
