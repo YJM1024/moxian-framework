@@ -2,7 +2,7 @@
 
 版本：v2.3.3，日期 2026-11-29。状态：active。位置：`docs/framework/domains/product-design.md`。
 
-上游：`docs/framework/MOXIAN.md` 175 个规则位（现行 155、废止 20）；`docs/framework/v2/SOURCES.md` 的 S-035 至 S-049；`docs/framework/v2/RESEARCH.md` 第三章 3.4 节的需求与设计组逐条概述。
+上游：`docs/framework/MOXIAN.md` 180 个规则位（现行 160、废止 20）；`docs/framework/v2/SOURCES.md` 的 S-035 至 S-049；`docs/framework/v2/RESEARCH.md` 第三章 3.4 节的需求与设计组逐条概述。
 
 下游：`specs/changes/<CHG-ID>/product.md` 与 `design.md`、`specs/contract/<域>/product.md` 与 `design.md` 的增量、`specs/contract/<域>/test.md` 的场景与验收标准。
 

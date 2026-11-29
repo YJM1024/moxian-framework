@@ -2,7 +2,7 @@
 
 版本：v2.3.3，日期 2026-11-29。状态：active。位置：`docs/framework/domains/testing.md`。
 
-上游：`docs/framework/MOXIAN.md` 175 个规则位（现行 155、废止 20），第 4 章至第 9 章；`docs/framework/v2/SOURCES.md` 的 S-065 至 S-078；`docs/framework/v2/RESEARCH.md` 第 1.6 节与第 3.6 节；`docs/framework/TASK-MATRIX.md` 表 1-2；`docs/framework/ROLES.md`；旧 `docs/framework/domains/testing.md` v1.7.4 的 MX-QA-01 至 MX-QA-72。
+上游：`docs/framework/MOXIAN.md` 180 个规则位（现行 160、废止 20），第 4 章至第 9 章；`docs/framework/v2/SOURCES.md` 的 S-065 至 S-078；`docs/framework/v2/RESEARCH.md` 第 1.6 节与第 3.6 节；`docs/framework/TASK-MATRIX.md` 表 1-2；`docs/framework/ROLES.md`；旧 `docs/framework/domains/testing.md` v1.7.4 的 MX-QA-01 至 MX-QA-72。
 
 下游：`specs/changes/<CHG-ID>/test.md`、`scripts/ac/<AC-ID>.mjs`、`scripts/ac/lib/core/`、`build/report.json`、`build/manifest.json`、`build/evidence/`、`docs/testing/flaky.md`、`docs/plan/RETRO-*.md`。
 

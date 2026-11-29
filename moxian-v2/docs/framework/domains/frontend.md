@@ -2,7 +2,7 @@
 
 版本：v2.3.3，日期 2026-11-29。状态：active。位置：`docs/framework/domains/frontend.md`。
 
-上游：`docs/framework/MOXIAN.md` 175 个规则位（现行 155、废止 20），第 5 章至第 8 章；`docs/framework/v2/SOURCES.md` 的 S-050 至 S-056 与 S-074、S-075；`docs/framework/v2/RESEARCH.md` 第三章 3.5 节与 1.6 节的测试组；`docs/framework/domains/product-design.md` 第 7 节的可访问性七项。
+上游：`docs/framework/MOXIAN.md` 180 个规则位（现行 160、废止 20），第 5 章至第 8 章；`docs/framework/v2/SOURCES.md` 的 S-050 至 S-056 与 S-074、S-075；`docs/framework/v2/RESEARCH.md` 第三章 3.5 节与 1.6 节的测试组；`docs/framework/domains/product-design.md` 第 7 节的可访问性七项。
 
 下游：`specs/changes/<CHG-ID>/frontend.md` 增量、`specs/contract/<域>/test.md` 的界面层用例、`frontend/src` 的实现与组件测试、端到端套件、完成证据。
 

@@ -35,7 +35,7 @@
 | S-018 | OpenAI Agents SDK | 0.26.0 | https://github.com/openai/openai-agents-python | 多智能体编排 | 改造后采纳 | handoff 历史裁剪与 guardrail 拦截可支撑派单上下文最小化，SDK 本身不进入框架。 | 第 7 章 MX-7-13；第 8 章 MX-8-02 | 部分 |
 | S-019 | OpenAI Swarm | 无发行版 | https://github.com/openai/swarm | 多智能体编排 | 不采纳 | 无状态教学原语，无角色、无审查、无门禁，只有轮次上限防死循环。 | 不适用 | 不能 |
 | S-020 | LangGraph | 1.2.24 | https://github.com/langchain-ai/langgraph | 多智能体编排 | 改造后采纳 | checkpoint 回放与 interrupt 审批可作检查点与人工放行的机制参照，不引入图框架。 | 第 8 章 MX-8-15；第 12 章 MX-12-01 | 部分 |
-| S-021 | Superpowers（库） | v7.0.2 | https://github.com/obra/superpowers | 多智能体编排 | 采纳 | 每任务新子代理、两段审查与进度台账同派单五要素、不自签、检查点同构。 | 第 7 章 MX-7-03；第 10 章 MX-10-06 | 部分 |
+| S-021 | Superpowers（库） | v7.0.2 | https://github.com/obra/superpowers | 多智能体编排 | 采纳 | 每任务新子代理、两段审查与进度记录同派单五要素、不自签、检查点同构。 | 第 7 章 MX-7-03；第 10 章 MX-10-06 | 部分 |
 | S-022 | claude-flow / Ruflo | v3.80.9 | https://github.com/ruvnet/ruflo | 多智能体编排 | 不采纳 | 校验只核对安装字节属供应链检查，一百多个预置 agent 不解决产物审查。 | 不适用 | 能 |
 | S-023 | Anthropic《Effective context engineering》 | 文章，无版本号 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | 多智能体编排 | 采纳 | 最小高信号上下文与子代理摘要可直接约束派单材料与检查点写法。 | 第 7 章 MX-7-13；第 8 章 MX-8-14 | 部分 |
 | S-024 | Anthropic《Building effective agents》 | 文章，无版本号 | https://www.anthropic.com/engineering/building-effective-agents | 多智能体编排 | 采纳 | 链式步骤间插入脚本检查与框架门禁同构，workflow 与 agent 的取舍可作编排原则。 | 第 7 章 MX-7-01；第 9 章 MX-9-02 | 部分 |

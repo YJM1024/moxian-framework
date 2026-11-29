@@ -2,7 +2,7 @@
 
 版本：v2.3.3，日期 2026-11-29。状态：active。位置：`docs/framework/domains/backend.md`。
 
-上游：`docs/framework/MOXIAN.md` 175 个规则位（现行 155、废止 20），第 4 章至第 9 章；`docs/framework/v2/SOURCES.md` 的 S-057 至 S-064；`docs/framework/v2/RESEARCH.md` 第三章 3.5 节；相邻域 `docs/framework/domains/product-design.md` 与 `docs/framework/domains/frontend.md`。
+上游：`docs/framework/MOXIAN.md` 180 个规则位（现行 160、废止 20），第 4 章至第 9 章；`docs/framework/v2/SOURCES.md` 的 S-057 至 S-064；`docs/framework/v2/RESEARCH.md` 第三章 3.5 节；相邻域 `docs/framework/domains/product-design.md` 与 `docs/framework/domains/frontend.md`。
 
 下游：`specs/changes/<CHG-ID>/backend.md` 增量、`specs/contract/<域>/backend.md` 的类 1 至类 4 与类 10 至类 13、`backend/` 的实现与测试、`docs/testing/` 的完成证据、`docs/testing/MIGRATION-APPROVAL-<CHG-ID>.md`。
 
