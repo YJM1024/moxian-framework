@@ -2,7 +2,7 @@
 
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是单个变更或单个服务的授权策略矩阵，一次变更填一份，覆盖主体属性、资源属性、动作、环境条件、求值顺序与旧角色映射六类。
-依据：`docs/framework/domains/backend.md` MX-BE-80、`docs/framework/domains/testing.md` MX-QA-61 与 `docs/framework/templates/contract-table.md` 类 10B。
+依据：`docs/framework/domains/backend.md` MX-BE-80、`docs/framework/domains/testing.md` MX-QA-61。
 落点：验收报告第 4 节的权限行与第 3 节改动，长期版本并入 `specs/backend/<域>/spec.md` 的授权节。
 
 ## 1 使用条件

@@ -1,6 +1,6 @@
 # 自检脚本（GATES）
 
-- 版本：v2.1.0
+- 版本：v2.5.0
 - 定位：框架不设门禁。本文件只登记可选的脚本自检工具，脚本结果不构成放行条件，也不阻断交付。
 
 ## 1 放行口径
@@ -13,7 +13,7 @@
 
 ## 2 保留的脚本
 
-本仓 `scripts/` 只保留五个工具，均可单独运行，`--self-test` 自检不读写真实仓库。
+本仓现有六个自检工具，五个在根 `scripts/`，一个在 `docs/framework/scripts/`，均可单独运行，`--self-test` 自检不读写真实仓库。
 
 | 脚本 | 检查什么 | 自检命令 |
 |---|---|---|
@@ -22,6 +22,7 @@
 | `check-incremental-coverage.mjs` | 增量覆盖率报告的读取与阈值判断 | `node scripts/check-incremental-coverage.mjs --self-test` |
 | `measure-perf.mjs` | 接口延迟分位数测量 | `node scripts/measure-perf.mjs --self-test` |
 | `measure-net.mjs` | 网络延迟、抖动、丢包与带宽测量 | `node scripts/measure-net.mjs --self-test` |
+| `check-prose-language.mjs` | 散文语言：禁用词、套话、对照句式、箭头、感叹号、第二人称、超长行、单句成段 | `node docs/framework/scripts/check-prose-language.mjs --self-test` |
 
 退出码 0 表示脚本自身跑通且样例符合预期；非 0 是工具发现，交给 owner 判断，不作为发版阻断。
 
@@ -33,7 +34,7 @@
 |---|---|
 | `check-gates.mjs` | 检查 spec.md、tasks.md、test-plan.md、evidence.md 与五列契约索引，这些对象都已废止 |
 | `check-contract.mjs` | 检查五列契约表与契约索引，v2.1 由角色 spec 的类型、接口签名与测试承担契约 |
-| `check-evidence.mjs` | 检查证据索引与判定人关联，v2.1 证据只写进验收报告第 2 节的产物路径 |
+| `check-evidence.mjs` | 检查证据与 owner 的对应，v2.1 起证据只写进验收报告第 2 节的产物路径 |
 | `check-matrix-coverage.mjs` | 检查 GATES.md 的门禁矩阵与 MX-G-59，v2.1 不设门禁矩阵 |
 
 ## 4 与历史文档的关系

@@ -2,8 +2,8 @@
 
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是一次发布产物签名与放行的检查记录，一次发布填一份，覆盖构建、签名、验签、时间戳、可复现构建、更新清单与回滚点七类。
-依据：`docs/framework/domains/backend.md` MX-BE-77、MX-BE-78，`docs/framework/templates/contract-table.md` 类 11，`docs/framework/templates/cli-release-checklist.md` 第 1 至 9 节。
-落点：验收报告第 6 节放行小节，证据写第 4 节；发布签名记录随变更包目录 `specs/changes/<CHG-ID>/` 存放。
+依据：`docs/framework/domains/backend.md` MX-BE-77、MX-BE-78，`docs/framework/templates/cli-release-checklist.md` 的 9 项检查。
+落点：验收报告第 4 节结论的放行条目，证据路径写第 2 节测试结果；发布签名记录随变更包目录 `specs/changes/<CHG-ID>/` 存放。
 
 ## 1 使用条件
 交付安装包、更新清单、命令行产物或桌面更新任一项时必填。四项都不成立时在变更包写 `N/A：<理由>` 与重开条件。填写人取发布执行人，复核人取验收，密钥保管人按 `ROLES.md` 的证书与密钥写作用域规则执行。
@@ -16,7 +16,7 @@
 | 工具链 | Go 或其他工具链版本 | 未写版本按缺失计 |
 | 构建命令 | 完整命令行，含工作目录与参数 | 不可复跑按缺失计 |
 | 产物名 | 文件名含版本号 | 与更新清单不一致按缺失计 |
-| 哈希算法与值 | `SHA-256` 加 64 位小写十六进制 | 长度或大小写不符按缺失计 |
+| 签名算法与值 | `SHA-256` 加 64 位小写串 | 长度或大小写不符按缺失计 |
 | 文件清单 | 产物内的文件列表与各自哈希 | 缺清单按缺失计 |
 
 ## 3 签名检查

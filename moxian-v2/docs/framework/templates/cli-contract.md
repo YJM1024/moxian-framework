@@ -2,8 +2,8 @@
 
 版本：v0.2，2026-11-24。状态：active，随第三批压测补缺建立；v0.2 于同日把工具目录 owner 与 scope 改为引用 `ROLES.md` 第 6 节 MX-R-32。
 定位：本文件是一份命令行工具的契约起草与核对模板，写清子命令、参数与选项、环境变量、退出码、stdout 与 stderr、产物路径与版本输出七项，一次工具交付填一份。
-依据：`docs/framework/MOXIAN.md` 第 6 章 MX-6-05 与表 6-2，`docs/framework/TASK-MATRIX.md` 第 2.1 节与第 8 节命令行契约字段表，`docs/framework/domains/backend.md` MX-BE-74 至 MX-BE-76，`docs/framework/templates/contract-table.md` 类 8，`docs/framework/templates/cli-release-checklist.md`。
-落点：草稿写 `specs/changes/<CHG-ID>/cli-contract.md`，冻结时取值转写进 `specs/contract/<域>/contract.md` 类 8 并登记契约项编号；两处不一致时以契约表为准。工具目录取 `tools/<工具名>/`，owner 与 scope 按 `ROLES.md` 第 6 节 MX-R-32 执行，本文件不另列边界。
+依据：`docs/framework/MOXIAN.md` 第 6 章 MX-6-05 与表 6-2，`docs/framework/TASK-MATRIX.md` 第 2.1 节与第 8 节命令行契约字段表，`docs/framework/domains/backend.md` MX-BE-74 至 MX-BE-76，`docs/framework/templates/cli-release-checklist.md`。
+落点：草稿写 `specs/changes/<CHG-ID>/cli-contract.md`，完成时取值转写进 `specs/contract/<域>/contract.md` 的命令行契约节并登记契约项编号；两处不一致时以契约文件为准。工具目录取 `tools/<工具名>/`，owner 与 scope 按 `ROLES.md` 第 6 节 MX-R-32 执行，本文件不另列边界。
 
 ## 1 使用条件
 
@@ -17,7 +17,7 @@
 | 版本 | 语义化版本三段 | 与产物文件名、`--version` 输出三处一致 |
 | 目标平台 | Windows、Linux、macOS 中的一个或多个 | 逐个平台写启动检查结果 |
 | owner | 后端角色的会话名或子智能体名 | 与任务一致 |
-| 契约表路径 | `specs/contract/<域>/contract.md` | 与变更包首部登记一致 |
+| 契约文件路径 | `specs/contract/<域>/contract.md` | 与变更包首部登记一致 |
 | 契约项编号 | `CT-<域>-<三位序号>` | 一项对应一个子命令 |
 | 完成确认 | owner 自证 | 工具实现者自证并留证据路径 |
 
@@ -71,7 +71,7 @@
 
 产物写文件路径、命名规则与哈希计算命令三项。命名规则写版本号与平台的位置，哈希用 `Get-FileHash` 或 `sha256sum` 计算并把算法写清。版本输出写 `--version` 的格式与版本号来源，版本号在变更包、产物文件名与 `--version` 输出三处一致。产物路径与工具目录 `tools/<工具名>/` 的关系写清，构建产物不写入源码目录。
 
-## 9 契约测试与冻结
+## 9 契约测试与完成
 
 每条契约项至少一条契约测试，写命令、期望退出码、期望 stdout 片段与期望 stderr 片段四项。`--help` 输出与第 3 至第 5 节逐项比对，差异按契约不一致计。完成后改动先开契约变更单 `CC-<CHG-ID>-<NN>`，一张单只改一个子命令。契约测试、构建、安装验证与产物抽检四项证据按 `cli-release-checklist.md` 第 2 节登记。
 
@@ -84,5 +84,5 @@
 - [ ] 退出码覆盖成功、运行失败与参数错误三类。
 - [ ] stdout 与 stderr 的分工与格式已写。
 - [ ] 产物路径、命名规则、哈希命令与版本输出已写。
-- [ ] 契约测试四项齐全，冻结与变更单规则已写。
+- [ ] 契约测试四项齐全，完成与变更单规则已写。
 - [ ] 工具目录、owner 与完成确认已写，owner 自证并留证据路径。

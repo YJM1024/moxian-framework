@@ -195,7 +195,7 @@ if ($bad.Count -eq 0) { Write-Output '12/12 files verified' } else { Write-Outpu
 Select-String -Path (Join-Path $root '*.md'), (Join-Path $root 'domains/*.md') -Pattern 'MXV2-' -SimpleMatch
 ```
 
-期望无输出（退出码 1 表示没有匹配，属正常）。不能用 `framework/templates/` 做同类判据：v1.7.5 正文本来就引用该目录 60 处，命中属正常。
+期望无输出（退出码 1 表示没有匹配，属正常）。不能用 `framework/templates/` 做同类判断：v1.7.5 正文本来就引用该目录 60 处，命中属正常。
 
 第四项，v2 新增对象已不在正文目录，旧目录仍在原位：
 

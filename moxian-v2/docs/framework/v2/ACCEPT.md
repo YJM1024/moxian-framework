@@ -2,7 +2,7 @@
 
 本文是 v2.0 阶段的执行记录，其中的 check-*.mjs 脚本已归档，见 `docs/framework/archive/README.md` 的归档脚本说明；现行做法以 v2.1 正文为准。
 
-两轮初次验收结论都是 **partial**（部分通过）；经第 8 至 11 节复验，功能返工项与冻结记录断档（RC-17）均已闭环，整包改判 **pass**，由独立验收方 v2-accept 于 2026-11-27 签字，可进入提交。第一轮的规则结构成立：九章 158 条、六字段 158/158、120 条 script 命令全部指到真实脚本并带 `--rule`、38 条 ai-review 四要素内容齐全、30 条旧规则抽样 30/30 在附录 B 有去向；不成立的是 V2-04 点链（`points/` 目录不存在）与 V2-08 回滚包（演练记录缺失、范围不足），以及冻结程序（先完成后验收，验收期间改过 3 条规则）。第二轮的 verify-all 退出码 1（五层过、后端与前端两层红），委托的 8 个门禁里 2 个非 0（check-trace、check-contract），补跑的 check-matrix-coverage 同样非 0，而 `--stage exit` 却判 PASS，因为该阶段只汇总 7 个子检查，不含 trace、docs、contract、matrix 四门。原因码 RC-01 至 RC-07，返工清单见第 6 节。
+两轮初次验收结论都是 **partial**（部分通过）；经第 8 至 11 节复验，功能返工项与冻结记录断档（RC-17）均已完整流程，整包改判 **pass**，由独立验收方 v2-accept 于 2026-11-27 签字，可进入提交。第一轮的规则结构成立：九章 158 条、六字段 158/158、120 条 script 命令全部指到真实脚本并带 `--rule`、38 条 ai-review 四要素内容齐全、30 条旧规则抽样 30/30 在附录 B 有去向；不成立的是 V2-04 点链（`points/` 目录不存在）与 V2-08 回滚包（演练记录缺失、范围不足），以及冻结程序（先完成后验收，验收期间改过 3 条规则）。第二轮的 verify-all 退出码 1（五层过、后端与前端两层红），委托的 8 个门禁里 2 个非 0（check-trace、check-contract），补跑的 check-matrix-coverage 同样非 0，而 `--stage exit` 却判 PASS，因为该阶段只汇总 7 个子检查，不含 trace、docs、contract、matrix 四门。原因码 RC-01 至 RC-07，返工清单见第 6 节。
 
 ## 1 验收对象与执行口径
 
@@ -215,24 +215,24 @@ DESIGN 8.4 要求 R2 做“三个历史变更包回放”，本次委托的 R2 �
 
 日期：2026-11-27
 
-签字结论：R1 partial，R2 partial，整包 **partial**，待返工清单第 1 至 9 项闭环并复验后重签。lead 终签待补。
+签字结论：R1 partial，R2 partial，整包 **partial**，待返工清单第 1 至 9 项完整流程并复验后重签。lead 终签待补。
 
 ## 8 第三轮复验（R3，2026-11-27 06:00）
 
-结论仍是 **partial**。本轮只核九项返工与两道门禁，事实以复跑输出为准。exit 汇总已真覆盖 11 道门禁并且全绿，矩阵 66/66、模板 80/80 成立，回滚演练有真实 transcript，这三处闭环。未闭环的是第 4、6、7、8 项，第 9 项只做了记录与总册同步、域文件未同步，第 5 项残留 2 条零检查通过。
+结论仍是 **partial**。本轮只核九项返工与两道门禁，事实以复跑输出为准。exit 汇总已真覆盖 11 道门禁并且全绿，矩阵 66/66、模板 80/80 成立，回滚演练有真实 transcript，这三处完整流程。未完整流程的是第 4、6、7、8 项，第 9 项只做了记录与总册同步、域文件未同步，第 5 项残留 2 条零检查通过。
 
 ### 8.1 九项逐条
 
 | 项 | 本轮结论 | 证据 |
 |---|---|---|
-| 1 exit 覆盖 11 门、红门禁传导 | 闭环 | `--stage exit` 输出 `struct+rule-fields+archive+points+mapping+fp-coverage+evidence+trace+docs+contract+matrix`，10 个 `[GATE-SUB]` 全 PASS、0 error，warnings 84；`--self-test` 39 条断言全过，含“四道红门禁必须进入 exit”“任一红则 exit 非 0”的故障注入（`scripts/check-gates.mjs:2015-2053`），运行期退出码由 `:1644-1645` 按 `errors>0` 置 1 |
-| 2 matrix 与模板名册 | 闭环 | `templates/accept.md` 已建；矩阵主 48/48、附加 18/18，合计 66/66；规则 157/157、模板 80/80、门禁 81/81，exit 0，2 条可省格 warning |
+| 1 exit 覆盖 11 门、红门禁传导 | 完整流程 | `--stage exit` 输出 `struct+rule-fields+archive+points+mapping+fp-coverage+evidence+trace+docs+contract+matrix`，10 个 `[GATE-SUB]` 全 PASS、0 error，warnings 84；`--self-test` 39 条断言全过，含“四道红门禁必须进入 exit”“任一红则 exit 非 0”的故障注入（`scripts/check-gates.mjs:2015-2053`），运行期退出码由 `:1644-1645` 按 `errors>0` 置 1 |
+| 2 matrix 与模板名册 | 完整流程 | `templates/accept.md` 已建；矩阵主 48/48、附加 18/18，合计 66/66；规则 157/157、模板 80/80、门禁 81/81，exit 0，2 条可省格 warning |
 | 3 GATES 统计与 check-docs | 部分 | `GATES.md:7/11/52` 已改 46/112，`check-docs` exit 0、0 issue；但 `GATES.md:166` 仍把 6 个脚本列为“待建”，`README.md:62` 仍写“已建十二、待建六、三十九条”，`CHANGELOG.md:25` 仍写 123/35 |
 | 4 74 条降级与卷哈希 | 部分 | 112 条 ai-review 四要素 0 缺失；74 条各带“说明：<脚本> 为批处理入口，不支持单跑”；JOURNAL 记解冻与再冻结，`MOXIAN.md` 哈希 294E0B525DFB5CB4 与申报一致；但 script 规则由 120 降到 46（29%），7 个批处理脚本（contract 8、evidence 36、spec-language 7、gates 10、ac-coverage 5、matrix 5、incremental 3，合计 74）的单条自动化全部消失 |
 | 5 46 条 script 全绿 | 部分 | 全量复跑 `TOTAL=46 FAIL=0`；但 `MXV2-2-03` 报 `checks: 0` 仍 PASS，`MXV2-8-04` 的 probe-cdp 无 checks 计数，实质通过 44/46 |
-| 6 回滚包与演练 | 闭环（含声明限制） | `ROLLBACK.md` 243 行，`ROLLBACK-DRILL.md` 89 行；`drill2.log` 是 05:54:02 的真实 transcript，V1 12/12、V2 9+4、V3 命中 0、V4 VERSION/appendix 均无、V5 隔离件在、V6 v2 文档 9 与 sources 7，脚本打印 `REAL-FS-GUARD UNCHANGED`，副本在 `.tmp/v2-cmd-close/drill/repo2/`；第 8 节已声明 templates 与 adapters 无 v1.7.5 副本，属如实限制 |
-| 7 文档口径与 BACKLOG | 未闭环 | `README.md:62`、`CHANGELOG.md:25`、`GATES.md:166` 三处仍是旧口径；BACKLOG 15 条结构齐，B-01、B-03、B-04、B-08、B-12、B-15 内容未改，仍称 MX-G-14..19 是 ai-review、“24 条无脚本门禁” |
-| 8 旧条承接与引用 | 未闭环 | `MXV2-4-23`（`MOXIAN.md:720-727`）仍只有五列补丁与归档索引，MX-11-12 的关闭六条件与四类附加口径仍无落点；`MXV2-7-14`（`:1274-1279`）仍写 `domains/product-design.md` MX-PD-29 与“七项”，域文件实际是 `MXV2-PD-29` 且标题为“六项齐全” |
+| 6 回滚包与演练 | 完整流程（含声明限制） | `ROLLBACK.md` 243 行，`ROLLBACK-DRILL.md` 89 行；`drill2.log` 是 05:54:02 的真实 transcript，V1 12/12、V2 9+4、V3 命中 0、V4 VERSION/appendix 均无、V5 隔离件在、V6 v2 文档 9 与 sources 7，脚本打印 `REAL-FS-GUARD UNCHANGED`，副本在 `.tmp/v2-cmd-close/drill/repo2/`；第 8 节已声明 templates 与 adapters 无 v1.7.5 副本，属如实限制 |
+| 7 文档口径与 BACKLOG | 未完整流程 | `README.md:62`、`CHANGELOG.md:25`、`GATES.md:166` 三处仍是旧口径；BACKLOG 15 条结构齐，B-01、B-03、B-04、B-08、B-12、B-15 内容未改，仍称 MX-G-14..19 是 ai-review、“24 条无脚本门禁” |
+| 8 旧条承接与引用 | 未完整流程 | `MXV2-4-23`（`MOXIAN.md:720-727`）仍只有五列补丁与归档索引，MX-11-12 的关闭六条件与四类附加口径仍无落点；`MXV2-7-14`（`:1274-1279`）仍写 `domains/product-design.md` MX-PD-29 与“七项”，域文件实际是 `MXV2-PD-29` 且标题为“六项齐全” |
 | 9 降级裁决与同步 | 部分 | JOURNAL 与 GATES 已同步 46/112，域文件未同步：四域 120 条 script 命令仍 0 条带 `--rule`，且仍引用 check-gates、measure-perf、run-ac、check-incremental-coverage 等批处理入口 |
 
 ### 8.2 两道门禁
@@ -250,7 +250,7 @@ DESIGN 8.4 要求 R2 做“三个历史变更包回放”，本次委托的 R2 �
 - **RC-09** 74 条降级只在总册同步，域文件与“逐条可单跑”的口径未同步，script 覆盖率降到 29%。
 - **RC-10** 2 条规则零检查通过（MXV2-2-03、MXV2-8-04）。
 
-必须返工：第 4 项的域同步、第 7 项三份文档与 BACKLOG、第 8 项两条规则、第 5 项两条零检查规则。Lead 已接受该取舍，日期 2026-11-27：script 由 120 降到 46（29%）按现实接受；templates 与 adapters 两版共用，不参与回滚。R3 签字：partial，待上述闭环后重签。
+必须返工：第 4 项的域同步、第 7 项三份文档与 BACKLOG、第 8 项两条规则、第 5 项两条零检查规则。Lead 已接受该取舍，日期 2026-11-27：script 由 120 降到 46（29%）按现实接受；templates 与 adapters 两版共用，不参与回滚。R3 签字：partial，待上述完整流程后重签。
 
 ### 8.4 R4 修复与复验（2026-11-27 06:30）
 
@@ -264,7 +264,7 @@ Lead 复核（2026-11-27）：`MXV2-7-14` 改指 `MXV2-PD-43` 的可访问性七
 
 ## 9 第四轮复验（R4，2026-11-27 06:35）
 
-结论仍是 **partial**。六项里没有一项可以整项判闭环：①的计数已改对但 BACKLOG 新增两条自相矛盾；②的域分布与关系说明成立，但 testing.md 仍留着“不写 --rule”的旧条款；③的 isPass 本身正确，只覆盖了八个规则脚本中的六个；④的两条规则正文改对，但点文件与执行脚本没有跟上；⑤建了五类点文件，LINKAGE 与实际文件对不上且门禁查不出来；⑥所声称的“如实说明待补基线”在域文件里找不到。本轮没有发现整册结构回退：总册仍 158 条、脚本 45 条、ai-review 113 条，六字段与四要素 0 缺失。
+结论仍是 **partial**。六项里没有一项可以整项判完整流程：①的计数已改对但 BACKLOG 新增两条自相矛盾；②的域分布与关系说明成立，但 testing.md 仍留着“不写 --rule”的旧条款；③的 isPass 本身正确，只覆盖了八个规则脚本中的六个；④的两条规则正文改对，但点文件与执行脚本没有跟上；⑤建了五类点文件，LINKAGE 与实际文件对不上且门禁查不出来；⑥所声称的“如实说明待补基线”在域文件里找不到。本轮没有发现整册结构回退：总册仍 158 条、脚本 45 条、ai-review 113 条，六字段与四要素 0 缺失。
 
 ### 9.1 复跑数字
 
@@ -290,7 +290,7 @@ Lead 复核（2026-11-27）：`MXV2-7-14` 改指 `MXV2-PD-43` 的可访问性七
 | 3 isPass 与零检查 | 部分 | `scripts/lib/v2-rule-mode.mjs:66` 的 `isPass(issues, count)` 为 `issues.length === 0 && (count ?? 0) > 0`，`:73-85` 零检查输出 `FAILED: 零检查不得判 PASS` 并退 1；`MXV2-2-03` 实跑 `checks: 6`，`MXV2-8-04` 已转 ai-review，45 条全量复跑无零检查。但 `check-trace.mjs:709-785` 的 `ok = run.failures.length === 0`、`check-fp-coverage.mjs:484/903` 的 `errors > 0 ? 1 : 0` 都不经过 `isPass`，这两脚本覆盖 6 条规则（trace 5 条、fp-coverage 1 条），零检查仍会 PASS |
 | 4 4-23 六条件与 7-14 引用 | 部分 | `MXV2-4-23`（`MOXIAN.md:720-727`）已写入关闭六条件、四类附加口径、关闭人与关闭时间及判据；`MXV2-7-14` 已改指 `MXV2-PD-43` 并写“七项”，PD-43 的标题与正文同为七项。但 4-23 声明 `script:check-archive.mjs --rule MXV2-4-23`，实跑 `checks: 16` 却只输出“没有回写补丁清单”，脚本内只有一条“复盘七节未核对”的 notice（`scripts/check-archive.mjs:242`），六条件与四类附加口径没有任何检查，规则正文与判据落不到这个执行手段上；`P-RUL-01.md` 的规则落点仍写“`MXV2-7-14` 改为 `MXV2-PD-29` 六项”，与已改的正文相反 |
 | 5 points/ 与 check-points | 部分 | `points/` 有 P-REQ-01、P-SRC-01、P-JUD-01、P-RUL-01、P-ACC-01 五个文件，首部字段齐；`check-points` 缺目录退 1、自检 13 条断言成立。但 `LINKAGE.md` 仍登记 6 条 `P-RUL-01..06 → P-ACC-01..06`，磁盘上只有 P-RUL-01 与 P-ACC-01 两个文件，第 2 至 6 行指向不存在的点；`P-ACC-01.md` 的结论仍写“待本轮复跑后填写”。`check-points` 只检查 `LINKAGE.md` 是否存在（`scripts/check-points.mjs:115`），不解析表内容；`check-mapping.mjs` 的 `checkLinkage`（`:244-277`）按第一列序号而不是规则点编号去重，也不核对点文件是否存在，所以 `checks: 7` 放过了这处不一致 |
-| 6 两条域规则的退出码 2 | 未闭环 | 全文检索 `无基线时`、`缺覆盖率报告`、`补基线后`、`待补基线`，域文件里没有这些说明；`frontend.md:123` 与 `backend.md:233` 现在是 FE-11 与 BE-23 的 ai-review 执行行，不是 incremental 规则。原两条规则在 120→64 的转换中已改成 ai-review，声明“期望 0、实跑 2”的矛盾随脚本一起消失，但实现方声称的“如实说明待补基线”没有落盘，只有 BACKLOG 的 B-16 写了“先产基线再改回 script” |
+| 6 两条域规则的退出码 2 | 未完整流程 | 全文检索 `无基线时`、`缺覆盖率报告`、`补基线后`、`待补基线`，域文件里没有这些说明；`frontend.md:123` 与 `backend.md:233` 现在是 FE-11 与 BE-23 的 ai-review 执行行，不是 incremental 规则。原两条规则在 120→64 的转换中已改成 ai-review，声明“期望 0、实跑 2”的矛盾随脚本一起消失，但实现方声称的“如实说明待补基线”没有落盘，只有 BACKLOG 的 B-16 写了“先产基线再改回 script” |
 
 ### 9.3 新发现与严重度
 
@@ -318,7 +318,7 @@ Lead 复核（2026-11-27）：`MXV2-7-14` 改指 `MXV2-PD-43` 的可访问性七
 
 ## 10 第五轮复验（R5）：RC-11 至 RC-16 与冻结记录
 
-RC-11 至 RC-16 六项功能返工全部闭环，门禁与自检的复跑数字与申报一致；但 `docs/framework/MOXIAN.md` 在 05:52 再冻结之后又被改动，`docs/framework/v2/JOURNAL.md` 没有对应的解冻记录，登记的卷哈希与当前文件不符，新增 RC-17。第五轮判 **partial**，不签字。
+RC-11 至 RC-16 六项功能返工全部完整流程，门禁与自检的复跑数字与申报一致；但 `docs/framework/MOXIAN.md` 在 05:52 再冻结之后又被改动，`docs/framework/v2/JOURNAL.md` 没有对应的解冻记录，登记的卷哈希与当前文件不符，新增 RC-17。第五轮判 **partial**，不签字。
 
 ### 10.1 复跑
 
@@ -341,12 +341,12 @@ RC-11 至 RC-16 六项功能返工全部闭环，门禁与自检的复跑数字�
 
 | 项 | 结论 | 证据 |
 |---|---|---|
-| 1 `check-trace` 与 `check-fp-coverage` 走 isPass | 闭环 | `scripts/check-trace.mjs:49` 引入 isPass，`:714-717` 的 `decideRun` 按 `filteredChecks` 取数，`:803-806` 零检查走 `FAILED: 零检查不得判 PASS` 并退 1，`:942-960` 含零检查与 `--rule` 零检查两条断言；`scripts/check-fp-coverage.mjs:50` 引入，`:486` 用 isPass 判 `pass`，`:873-877` 有零检查回归断言。六条规则实跑 checks 与申报值逐个相同 |
-| 2 点链缩表与引用核对 | 闭环 | `LINKAGE.md` 只留 `P-RUL-01 → P-ACC-01` 一行八列；`change.md:188` 写明其余五条是计划口径、点文件未建，`spec.md:30` 同段写“当前只有一条链落盘”；`scripts/check-points.mjs:311` 的 `checkLinkageRefs` 按点文件集合校验引用并挂 `MXV2-4-10`，`:648` 有缺文件夹具；`scripts/check-mapping.mjs:271-281` 改为按规则点编号去重并核对文件存在，`:408` 与 `:461` 分别有重复行与缺文件夹具；`P-ACC-01.md` 已填结论与复跑数字 |
-| 3 `MXV2-4-23` 落成可判 | 闭环 | `specs/changes/CHG-FW-002/closure.md` 五字段与六条件逐行状态、证据齐；`scripts/check-archive.mjs:249-310` 的 `checkClosure` 校验字段非空、六行齐全不多不少、状态枚举、证据非空、`N/A` 带理由，`:293-297` 在“已关闭”时要求六条件全 pass 或 N/A 且关闭人、日期有效，`:410-412` 有缺字段与“已关闭但未全 pass”两条夹具；`--rule MXV2-4-23` 的 checks 由 16 升到 35 |
-| 4 过期记录与 55/66 | 闭环 | `BACKLOG.md:48-49` 的 B-17、B-18 标“已失效（2026-11-27）”并写实测 66/66、45/113；`CHANGELOG.md:25` 把 45 条归到 R4；`points/P-RUL-01.md:8` 改指 `MXV2-PD-43` 七项；`MOXIAN.md` 全文 `55/66` 命中 0，`66/66` 命中 5 处 |
-| 5 `MXV2-QA-04` 与四域说明 | 闭环 | `docs/framework/domains/testing.md:52-58` 已改为“`--rule` 是脚本支持的参数”，对 npm、go.ps1、Playwright 工程命令明确不带；四份域文件第 13 行都写了增量覆盖率无基线时退出码 2 属待补；28 条工程命令不带 `--rule`，36 条带，与判据一致 |
-| 6 两条增量规则的退出码说明 | 闭环 | `MXV2-7-03`、`MXV2-7-04`、`MXV2-7-15` 已转 ai-review，原“期望 0、实跑 2”的矛盾随脚本退出消失；四域第 13 行的待补说明与 BACKLOG B-16 的补基线路径同时存在 |
+| 1 `check-trace` 与 `check-fp-coverage` 走 isPass | 完整流程 | `scripts/check-trace.mjs:49` 引入 isPass，`:714-717` 的 `decideRun` 按 `filteredChecks` 取数，`:803-806` 零检查走 `FAILED: 零检查不得判 PASS` 并退 1，`:942-960` 含零检查与 `--rule` 零检查两条断言；`scripts/check-fp-coverage.mjs:50` 引入，`:486` 用 isPass 判 `pass`，`:873-877` 有零检查回归断言。六条规则实跑 checks 与申报值逐个相同 |
+| 2 点链缩表与引用核对 | 完整流程 | `LINKAGE.md` 只留 `P-RUL-01 → P-ACC-01` 一行八列；`change.md:188` 写明其余五条是计划口径、点文件未建，`spec.md:30` 同段写“当前只有一条链落盘”；`scripts/check-points.mjs:311` 的 `checkLinkageRefs` 按点文件集合校验引用并挂 `MXV2-4-10`，`:648` 有缺文件夹具；`scripts/check-mapping.mjs:271-281` 改为按规则点编号去重并核对文件存在，`:408` 与 `:461` 分别有重复行与缺文件夹具；`P-ACC-01.md` 已填结论与复跑数字 |
+| 3 `MXV2-4-23` 落成可判 | 完整流程 | `specs/changes/CHG-FW-002/closure.md` 五字段与六条件逐行状态、证据齐；`scripts/check-archive.mjs:249-310` 的 `checkClosure` 校验字段非空、六行齐全不多不少、状态枚举、证据非空、`N/A` 带理由，`:293-297` 在“已关闭”时要求六条件全 pass 或 N/A 且关闭人、日期有效，`:410-412` 有缺字段与“已关闭但未全 pass”两条夹具；`--rule MXV2-4-23` 的 checks 由 16 升到 35 |
+| 4 过期记录与 55/66 | 完整流程 | `BACKLOG.md:48-49` 的 B-17、B-18 标“已失效（2026-11-27）”并写实测 66/66、45/113；`CHANGELOG.md:25` 把 45 条归到 R4；`points/P-RUL-01.md:8` 改指 `MXV2-PD-43` 七项；`MOXIAN.md` 全文 `55/66` 命中 0，`66/66` 命中 5 处 |
+| 5 `MXV2-QA-04` 与四域说明 | 完整流程 | `docs/framework/domains/testing.md:52-58` 已改为“`--rule` 是脚本支持的参数”，对 npm、go.ps1、Playwright 工程命令明确不带；四份域文件第 13 行都写了增量覆盖率无基线时退出码 2 属待补；28 条工程命令不带 `--rule`，36 条带，与判据一致 |
+| 6 两条增量规则的退出码说明 | 完整流程 | `MXV2-7-03`、`MXV2-7-04`、`MXV2-7-15` 已转 ai-review，原“期望 0、实跑 2”的矛盾随脚本退出消失；四域第 13 行的待补说明与 BACKLOG B-16 的补基线路径同时存在 |
 
 ### 10.3 RC-17 冻结记录断档
 
@@ -362,7 +362,7 @@ RC-11 至 RC-16 六项功能返工全部闭环，门禁与自检的复跑数字�
 
 ### 10.5 结论
 
-RC-11 至 RC-16 六项闭环，门禁、自检与六条规则复跑全部对得上；RC-17 未闭环，判 **partial**，本轮不签字。RC-17 补记录后即可签 pass。
+RC-11 至 RC-16 六项完整流程，门禁、自检与六条规则复跑全部对得上；RC-17 未完整流程，判 **partial**，本轮不签字。RC-17 补记录后即可签 pass。
 
 ## 11 第六轮复核与签字
 
@@ -399,6 +399,6 @@ RC-11 至 RC-16 六项闭环，门禁、自检与六条规则复跑全部对得�
 
 ### 11.4 结论与签字
 
-两轮验收要求核对的设计一致性、条数、六字段、旧条归宿、域规则、门禁、复跑、回滚演练与冻结记录，现全部有可复算的证据；RC-01 至 RC-17 均已闭环，无未决返工项。整包判 **pass**。
+两轮验收要求核对的设计一致性、条数、六字段、旧条归宿、域规则、门禁、复跑、回滚演练与冻结记录，现全部有可复算的证据；RC-01 至 RC-17 均已完整流程，无未决返工项。整包判 **pass**。
 
 签字人：独立验收方 v2-accept（未参与撰写）；日期：2026-11-27。本签字只覆盖框架 v2.0.0 文档包与门禁，不代替需求方对前端效果的验收，也不覆盖 `verify-all` 中产品代码的遗留红点。框架文档可进入提交。

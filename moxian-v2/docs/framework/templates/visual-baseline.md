@@ -30,10 +30,10 @@
 | VB-CONV-003 | 会话列表 `/sessions` | 375 | 375×812 | `frontend/evidence/visual/sessions-375.png` | 0 | `.timestamp`（相对时间文案） | 自动 |
 | VB-CONV-004 | 会话列表 `/sessions` | 1180 | 1180×820 | `frontend/evidence/visual/sessions-1180.png` | 0 | 无 | 自动 |
 
-## 4 与条款、门禁的引用
+## 4 与规则、脚本的引用
 
 - 条款：MX-9-11 规定三至五个关键页面、四档档位、像素差阈值与遮罩口径；`domains/testing.md` 的证据写法按本表列名登记。
-- 门禁：证据门（MX-G-38 至 MX-G-43）核截图路径与基线版本；可访问性门核档位覆盖；设计交付确认按 `TASK-MATRIX.md` 第 2.1 节完成确认列自证。
+- 自检：证据门核截图路径与基线版本；可访问性检查核对档位覆盖；设计交付确认按 `TASK-MATRIX.md` 第 2.1 节完成确认列自证。
 - 模板列写法：矩阵界面调整与设计交付格的模板列仍写「evidence」并引用本表编号，不新增模板名。
 
 ## 5 版本记录
