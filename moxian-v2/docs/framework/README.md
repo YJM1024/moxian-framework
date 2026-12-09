@@ -38,7 +38,6 @@
 | `adapters/` | DeepSeek Harness 等执行环境的适配说明与参数 |
 | `scripts/` | 框架工具，`new-change.ps1` 等，按需运行，不属于流程产物 |
 | `archive/` | 历史材料，只读，不参与现行流程；v2.5 域规范在 `archive/domains-v2.5/` |
-| `_draft/` | 历史草稿，只读，不作为执行依据 |
 
 ## 4 维护规则
 
