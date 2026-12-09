@@ -1,81 +1,102 @@
 # 框架模板目录
 
-版本：v2.5.0，2026-11-27。状态：active。计数：现行 34 份，已废止 8 份（`archive/` 3 份、原地保留 5 份），待建 0 份，模板合计 42 份；加 `templates/README.md` 与 `archive/README.md` 两份索引，目录共 44 个文件。
+版本：模板层 v3，2026-12-09。状态：active。现行模板 45 份，加本索引共 46 个文件；历史件 18 份不计入现行计数，其中 `archive/` 4 份原位不动，`docs/framework/archive/templates-v2.5/` 14 份为旧流程模板归档。框架版本见 `docs/framework/VERSION`。
 
 ## 1 使用约定
 
-变更 spec 写入 `specs/changes/<CHG-ID>/`，长期 spec 写入 `specs/contract/<域代码>/`，验收报告与复盘写入 `docs/testing/` 与 `docs/plan/`，技术债清单写入 `docs/plan/TECH-DEBT.md`。六份 spec 模板的节标题与 `docs/framework/MOXIAN.md` 第 4 章引用的契约第 2 节逐字一致，序号、空格与标点都不得改动。
+模板只固定章节名与顺序、必填项与首部字段，不限制句子写法。复制到目标路径后，把 `<...>` 换成真实内容，删掉填写说明与占位行；章节名与顺序不自行增删，确需新增时先改 `docs/framework/FRAMEWORK-FLOW.md` 的固定骨架。模板正文不含示例项目内容，所有待填位置都写成 `<...>` 占位。
 
-每份 spec 首部八个字段固定为：变更号、类型、角色、状态、owner、日期、完成依据、输入引用；状态只取「草稿」「完成」，完成依据写成「依据 <文件路径> 第 X、Y 节」或一句结论，未完成时留空。`N/A：<理由不少于 8 字>` 只能出现在表 2-1 允许的节，第 1 节不得写 N/A；test.md 第 3、4 节无内容时写「无」。
+变更 spec 与长期 spec 的首部字段与章节骨架分别见核心「变更 spec 格式与模板」与「长期 spec 格式与模板」两节。模板里出现的目标路径按核心「二、文件管理规范」与「四、固定产物清单」执行，不另建存放目录。
 
-模板正文只放节标题与表头，填写要求写在每份文件顶部的注释里，注释不进入正文。
+## 2 五目录索引
 
-## 2 v2.1 新建与重写九份
+| 目录 | 份数 | 用途 | 何时用 |
+|---|---:|---|---|
+| `change/` | 6 | 本次变更的产品、设计、架构、测试 spec 模板 | 阶段一写变更 spec 时，按涉及的角色复制到 `specs/changes/<CHG-ID>/` |
+| `long-term/` | 6 | 跨变更持续维护的能力域 spec 模板 | 建域时复制到 `specs/contract/<域代码>/`；阶段三回写时在原文件上改，不重新抄模板 |
+| `artifacts/` | 8 | 核心固定产物清单里需要骨架的文书模板 | 阶段一到阶段三按产出步骤使用，每次变更按角色各写一份 |
+| `engineering/` | 23 | 工程与域条件附件的素材模板 | 变更触发对应工程条件时才用，不随每次变更产生 |
+| `workspace/` | 2 | 工作区收口文书模板 | 项目复盘与长期技术债清单维护时使用，按工作区规则执行 |
 
-| 文件 | 用途 | 写者 | 落点 |
-|---|---|---|---|
-| `spec-product.md` | 产品视角 spec，三块，第 2 节点清单是全集 | 产品 | `specs/changes/<CHG-ID>/product.md` |
-| `spec-tech.md` | 技术视角 spec，三块，按 `ARC-xx` 分节，登记输入与技术债编号 | 架构 | `specs/changes/<CHG-ID>/tech.md` |
-| `spec-design.md` | 设计 spec，三块，登记 product.md 路径与版本状态 | 设计 | `specs/changes/<CHG-ID>/design.md` |
-| `spec-frontend.md` | 前端 spec，三块，收口节 3.2 写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/frontend.md` |
-| `spec-backend.md` | 后端 spec，三块，收口节 3.2 写两项覆盖率 | 架构 | `specs/changes/<CHG-ID>/backend.md` |
-| `spec-test.md` | 测试 spec，三块，收口节 3.2 执行结果含两项覆盖率 | 测试 | `specs/changes/<CHG-ID>/test.md` |
-| `accept.md` | 验收报告，四节，不设行数上限，按功能点分节 | 验收 | `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` |
-| `RETRO.md` | 复盘，一份，不超过 40 行 | 验收 | `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md` |
-| `TECH-DEBT.md` | 技术债清单，编号 `DEBT-<NNN>`，架构登记与认领 | 架构 | `docs/plan/TECH-DEBT.md` |
+engineering 与 workspace 是条件附件，不属于固定产物清单，任务确需时按附件使用，不计入固定产物项，也不视为新增流程文档；口径见 `docs/framework/FRAMEWORK-FLOW.md` 第二节。
 
-## 3 现行模板（34）
+## 3 变更 spec 与长期 spec 模板
 
-| 文件 | 用途 |
+变更 spec 六份，文件名与目标文件同名：
+
+| 模板 | 目标路径 |
 |---|---|
-| `spec-product.md` | 产品视角变更的产品 spec |
-| `spec-tech.md` | 技术视角变更的技术 spec |
-| `spec-design.md` | 设计 spec |
-| `spec-frontend.md` | 前端 spec |
-| `spec-backend.md` | 后端 spec |
-| `spec-test.md` | 测试 spec |
-| `accept.md` | 变更验收报告，四节 |
-| `RETRO.md` | 复盘，一份，不超过 40 行 |
-| `TECH-DEBT.md` | 技术债清单 |
-| `a11y-checklist.md` | 可访问性检查清单 |
-| `adr.md` | 架构决策记录 |
-| `audit-events.md` | 审计事件定义 |
-| `cli-contract.md` | 命令行契约 |
-| `cli-release-checklist.md` | 命令行发布检查清单 |
-| `compliance-disposal-record.md` | 合规处置记录 |
-| `component-spec.md` | 组件 spec |
-| `dependency-upgrade.md` | 依赖升级清单 |
-| `drill-report.md` | 演练报告 |
-| `external-dependency.md` | 外部依赖登记 |
-| `fp-coverage.md` | 功能点覆盖表 |
-| `gray-release.md` | 灰度发布计划 |
-| `localization-checklist.md` | 本地化检查清单 |
-| `migration-plan.md` | 迁移计划与迁移小节 |
-| `offline-sync.md` | 离线与同步方案 |
-| `permission-policy-matrix.md` | 权限策略矩阵 |
-| `release-signing-checklist.md` | 发布签字清单 |
-| `repro.md` | 缺陷复现卡 |
-| `runbook.md` | 运行手册 |
-| `security-matrix.md` | 安全矩阵 |
-| `sharding-plan.md` | 分片方案 |
-| `slo.md` | 服务等级目标 |
-| `tenant-isolation-checklist.md` | 租户隔离检查清单 |
-| `token-change.md` | 令牌变更记录 |
-| `visual-baseline.md` | 视觉基线 |
+| `change/product.md` | `specs/changes/<CHG-ID>/product.md` |
+| `change/design.md` | `specs/changes/<CHG-ID>/design.md` |
+| `change/tech.md` | `specs/changes/<CHG-ID>/tech.md` |
+| `change/frontend.md` | `specs/changes/<CHG-ID>/frontend.md` |
+| `change/backend.md` | `specs/changes/<CHG-ID>/backend.md` |
+| `change/test.md` | `specs/changes/<CHG-ID>/test.md` |
 
-## 4 已废止（8）
+长期 spec 六份，一个能力域一套，缺一不可：
 
-| 文件 | 处置 | 原因 |
+| 模板 | 目标路径 |
+|---|---|
+| `long-term/product.md` | `specs/contract/<域代码>/product.md` |
+| `long-term/design.md` | `specs/contract/<域代码>/design.md` |
+| `long-term/frontend.md` | `specs/contract/<域代码>/frontend.md` |
+| `long-term/backend.md` | `specs/contract/<域代码>/backend.md` |
+| `long-term/test.md` | `specs/contract/<域代码>/test.md` |
+| `long-term/code-map.md` | `specs/contract/<域代码>/code-map.md` |
+
+长期 spec 没有 `tech.md`。总体架构与跨前后端的决策只写在本次变更的 `tech.md` 里，需要长期保留的契约分别写进 `frontend.md` 与 `backend.md`。
+
+## 4 固定产物模板
+
+| 模板 | 目标路径或模式 | 产出角色 |
 |---|---|---|
-| `archive/accept.md` | 移入 `archive/`，首行标注 v2.0 | v2.0 的七节验收模板，由现行四节 `accept.md` 取代 |
-| `archive/delivery.md` | 移入 `archive/`，首行标注 v2.0 | 七节交付报告作废，验收结论并入 `accept.md` |
-| `archive/review.md` | 移入 `archive/`，首行标注 v2.0 | v2.1 不设第二人签字与评审门禁，评审问题并入验收报告第 3 节 |
-| `change.md` | 原地保留，标注 v2.0 历史 | v2.1 变更包由五份角色 spec 组成，不再有变更总表 |
-| `evidence-index.md` | 原地保留，标注 v2.0 历史 | 证据并入验收报告第 2 节测试结果 |
-| `task-card.md` | 原地保留，标注 v2.0 历史 | 任务与 tasks.md 废止，派单由项目经理的派单消息承载 |
-| `contract-table.md` | 原地保留，标注 v2.0 历史 | 五列契约表废止，契约由类型定义、接口签名与测试承担 |
-| `defect-record.md` | 原地保留，标注 v2.0 历史 | 缺陷根因写入提交信息或 issue，复现写成先失败后转绿的测试 |
+| `artifacts/requirement.md` | `specs/changes/<CHG-ID>/requirement.md` | 需求方 |
+| `artifacts/TASKS.md` | `specs/changes/<CHG-ID>/TASKS.md` | 项目经理 |
+| `artifacts/task.md` | `specs/changes/<CHG-ID>/tasks/<TASK-ID>.md` | 对应任务 owner |
+| `artifacts/STATUS.md` | `specs/changes/<CHG-ID>/STATUS.md` | 项目经理 |
+| `artifacts/SPEC-REVIEW.md` | `specs/changes/<CHG-ID>/SPEC-REVIEW.md` | 验收 |
+| `artifacts/E2E.md` | `docs/testing/E2E-<CHG-ID>-<YYYYMMDD>.md` | 测试 |
+| `artifacts/ACCEPT.md` | `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` | 验收 |
+| `artifacts/ACCEPT-WRITEBACK.md` | `docs/testing/ACCEPT-WRITEBACK-<CHG-ID>-<YYYYMMDD>.md` | 验收 |
 
-## 5 计数口径
+## 5 工程附件与工作区文书
 
-现行 34 份 = 沿用 v2.0 的 25 份 + 本次新建或重写 9 份。已废止 8 份 = `archive/` 3 份 + 原地保留 5 份。待建 0 份，模板合计 42 份；加两份 README 索引，目录共 44 个文件。`archive/` 内文件不参与名册计数之外的任何用途，只在对照 v2.0 历史包时引用，清单见 `archive/README.md`。
+`engineering/` 的 23 份按工程条件使用，变更触发对应条件时复制到 `specs/changes/<CHG-ID>/` 作为附件，不占核心固定产物清单的 20 项：`a11y-checklist.md`、`adr.md`、`audit-events.md`、`cli-contract.md`、`cli-release-checklist.md`、`compliance-disposal-record.md`、`dependency-upgrade.md`、`drill-report.md`、`external-dependency.md`、`gray-release.md`、`localization-checklist.md`、`migration-plan.md`、`offline-sync.md`、`permission-policy-matrix.md`、`release-signing-checklist.md`、`repro.md`、`runbook.md`、`security-matrix.md`、`sharding-plan.md`、`slo.md`、`tenant-isolation-checklist.md`、`token-change.md`、`visual-baseline.md`。
+
+| 模板 | 用途 | 目标路径 |
+|---|---|---|
+| `workspace/RETRO.md` | 复盘，不超过 40 行，由产品写 | `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md` |
+| `workspace/TECH-DEBT.md` | 长期技术债清单，编号 `DEBT-<NNN>` | `docs/plan/TECH-DEBT.md` |
+
+## 6 旧模板到核心固定产物的对照
+
+| 旧模板 | 旧用途 | 现在的落点 |
+|---|---|---|
+| `spec-product.md` | 产品视角变更 spec | `change/product.md`，旧件已归档 |
+| `spec-design.md` | 设计 spec | `change/design.md`，旧件已归档 |
+| `spec-tech.md` | 技术视角变更 spec | `change/tech.md`，旧件已归档 |
+| `spec-frontend.md` | 前端 spec | `change/frontend.md`，旧件已归档 |
+| `spec-backend.md` | 后端 spec | `change/backend.md`，旧件已归档 |
+| `spec-test.md` | 测试 spec | `change/test.md`，旧件已归档 |
+| `accept.md` | 四节验收报告 | `artifacts/ACCEPT.md` 保留四节骨架，`artifacts/ACCEPT-WRITEBACK.md` 由它派生 |
+| `change.md` | 变更包总表与状态流转 | 内容拆到 `artifacts/requirement.md`、六份 `change/` spec、`artifacts/TASKS.md`、`artifacts/STATUS.md`、`artifacts/SPEC-REVIEW.md` 与验收报告 |
+| `contract-table.md` | 五列契约表与冻结流程 | 接口与错误契约写进 `change/tech.md`，契约索引写进 `long-term/backend.md` |
+| `evidence-index.md` | 证据登记表 | 证据路径写法并入 `artifacts/ACCEPT.md` 第 2 节的填写说明 |
+| `task-card.md` | 派单卡 | 任务索引与详情写进 `artifacts/TASKS.md` 与 `artifacts/task.md` |
+| `component-spec.md` | 组件 spec | 组件与状态写进 `change/design.md` |
+| `defect-record.md` | 缺陷记录 | 复现记录随验收报告的证据路径引用 |
+| `fp-coverage.md` | 功能点覆盖表 | 覆盖关系写进 `change/product.md` 与 `change/test.md` |
+| `RETRO.md` | 复盘 | `workspace/RETRO.md` |
+| `TECH-DEBT.md` | 技术债清单 | `workspace/TECH-DEBT.md` |
+| 23 份工程附件 | 域规范附件 | `engineering/`，改为条件附件 |
+| `README.md` | 旧模板索引 | 由本文件取代 |
+
+## 7 归档
+
+`archive/` 的 4 份原位不动，不参与现行计数，也不接入任何流程：`accept.md`（v2.0 七节验收模板）、`delivery.md`（七节交付报告）、`review.md`（v2.0 评审记录）、`README.md`（归档目录索引）。评审记录的四节骨架已改写成 `artifacts/SPEC-REVIEW.md`，旧件只作对照。
+
+旧流程模板 14 份整体移到 `docs/framework/archive/templates-v2.5/`，字节未改：6 份 `spec-*.md`、`change.md`、`contract-table.md`、`evidence-index.md`、`task-card.md`、`component-spec.md`、`defect-record.md`、`fp-coverage.md`、`accept.md`。归档件只作历史对照，不改引用，也不再作为现行模板的输入。
+
+## 8 计数口径
+
+现行 45 份为 `change/` 6 份、`long-term/` 6 份、`artifacts/` 8 份、`engineering/` 23 份、`workspace/` 2 份，加本索引共 46 个文件。历史件 18 份不计入：`archive/` 4 份与 `docs/framework/archive/templates-v2.5/` 14 份。

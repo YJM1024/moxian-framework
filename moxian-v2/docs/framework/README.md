@@ -1,58 +1,53 @@
 # 墨线框架入口
 
-框架版本以根目录 `VERSION` 为准，当前为 `v2.5.4`。本页回答四个问题：每个文件管什么，一次变更怎么走，脚本怎么用，出问题怎么回滚。
+框架版本以仓库根目录 `VERSION` 为准，当前为 `v3.0.0`；`docs/framework/VERSION` 与其同值。本页说明框架的分层、目录入口与维护规则。
 
-## 1 目录与职责
+## 1 分层结构
 
-框架顶层九个文件，另有 `roles/` 目录放八个角色文件；每个文件只有一个职责，条文只在 `MOXIAN.md` 写一次。
+框架按四层组织，另设历史归档。上层定骨架，下层补细节；下层与核心冲突时以核心为准。
 
-| 文件 | 职责 | 什么时候读 |
+| 层 | 位置 | 内容 |
 |---|---|---|
-| `MOXIAN.md` | 九章规则册，现行 160 条，另有 20 条废止条保留原编号；讲流程点、角色、规格分层、测试、验收与回滚 | 需要规则与验收标准时 |
-| `TASK-MATRIX.md` | 八类任务与九段执行要求 | 任务开工前判类型 |
-| `ROLES.md` | 角色索引与跨角色约定；细节在 `roles/` 八个文件 | 派单、交接、自证前 |
-| `roles/` | 八个角色的目标、输入、产出、边界、完成标准、规范入口、交接与退回 | 派单与执行时 |
-| `EFFORT.md` | 四档投入与取档规则 | 派单写档位时 |
-| `GATES.md` | 自检脚本索引；框架不设门禁 | 想跑脚本自检时 |
-| `ADOPTION.md` | 存量项目迁移到 v2.1 的步骤 | 接入既有项目时 |
-| `VERSION` | 当前版本号，一行 | 任何引用版本的地方 |
-| `v2/CHANGELOG.md` | 版本变更记录与差异摘要 | 升级、回滚、对外说明时 |
-| `README.md` | 本页，入口与导航 | 第一次进入框架时 |
+| 顶层核心 | `FRAMEWORK-FLOW.md` | 三阶段流程、八角色职责、固定产物清单、文档骨架与执行矩阵，唯一核心 |
+| 角色层 | `roles/` | 八个角色共 16 份文件，每个角色一份 `-prompt.md` 与一份 `-flow.md` |
+| 模板层 | `templates/change/`、`templates/long-term/`、`templates/artifacts/` | 变更 spec 六份、长期 spec 六份、任务与验收等过程产物八份 |
+| 细则层 | `domains/`、`rules/`、`templates/engineering/` | 产品设计、前端、后端、测试四个域的工程要求，投入档位等工作规则，工程模板 |
+| 历史层 | `archive/` | v2.5 及更早的规则册、附录、角色索引、脚本与材料，只读 |
 
-子目录九个：`v2/` 放设计、施工、日志、回滚与来源（35 份）；`adapters/` 放适配层（2 份）；`domains/` 放各域增量（4 份）；`templates/` 放模板（44 份）；`roles/` 放八个角色文件；`archive/` 放历史版本与归档脚本（100 份）；`appendix/` 放附录（4 份）；`absorb/` 放吸收记录（4 份）；`accept/` 放历史验收记录（24 份）。
+## 2 三阶段
 
-## 2 九章与八个角色
+写变更 spec、实现、回写层级 spec：项目经理接到需求后组织产品、设计、架构、测试写全变更 spec 并评审；前端与后端按 spec 实现，写单元与集成测试；验收通过后产品、设计、架构、测试把结论回写长期 spec。
 
-九章依次为目的与范围、术语与编号、角色与授权、流程点链、规格分层、规则格式、测试与证据、验收与发布、异常与回滚。全册 180 个规则位，现行 160 条、废止 20 条，编号形如 `MXV2-4-25`；废止条保留原编号，正文写明失效原因与替代条，不复用空号。
+## 3 目录与入口
 
-八个角色是产品、设计、架构、前端、后端、测试、验收、项目经理。
+| 路径 | 职责 |
+|---|---|
+| `FRAMEWORK-FLOW.md` | 流程核心：概念、文件位置、文档骨架、执行矩阵、三阶段与任务分层 |
+| `README.md` | 本页 |
+| `VERSION` | 框架版本号，与根 `VERSION` 一致 |
+| `roles/` | 16 份角色文件，八个角色各一份职责提示与一份流程说明 |
+| `templates/README.md` | 模板索引与使用约定 |
+| `templates/change/` | 变更 spec 六份模板 |
+| `templates/long-term/` | 长期 spec 六份模板 |
+| `templates/artifacts/` | 需求、任务、状态、评审、验收与端到端报告八份模板 |
+| `templates/engineering/` | 工程类模板，按任务需要取用 |
+| `templates/workspace/` | 2 份工作区收口文书模板：复盘与长期技术债清单 |
+| `templates/archive/` | 4 份历史模板，原位只读，不参与现行计数 |
+| `domains/` | 四个能力域的工程要求 |
+| `rules/` | 跨域通用工作规则：`EFFORT.md`、`PRACTICE.md`、`ADOPTION.md` |
+| `adapters/` | DeepSeek Harness 等执行环境的适配说明与参数 |
+| `scripts/` | 框架工具，`new-change.ps1` 等，按需运行，不属于流程产物 |
+| `archive/` | 历史材料，只读，不参与现行流程；v2.5 域规范在 `archive/domains-v2.5/` |
+| `_draft/` | 历史草稿，只读，不作为执行依据 |
 
-各执行者对各自产物自证，产物落盘且证据路径可打开即置「已完成」；验收评审全部 spec 与契约、写最终结论并落盘四节验收报告。
+## 4 维护规则
 
-项目经理负责派单、按批回收与维护流程点状态文件，不写 spec、代码、测试与文书，也不做第二人复核。没有 SIGN 表。
+1. 核心唯一。流程骨架只写在 `FRAMEWORK-FLOW.md`，其它文件只引用，不复制三阶段、角色职责与固定产物表。
+2. 冲突以核心为准。角色、模板、细则与核心冲突时先改下层；确需调整骨架时先改核心，再同步下层。
+3. 执行角色只读核心。执行任务时读核心与自己的角色文件，不自行扩展步骤、产物或状态。
+4. 不新增核心清单外的流程文档。新增产物或模板先改 `FRAMEWORK-FLOW.md` 的固定产物清单，再建模板。
+5. 版本号只在两处 `VERSION` 维护：根 `VERSION` 与 `docs/framework/VERSION` 同值；正文出现的版本字样只作展示，规则条数不写进正文。
 
-## 3 一次变更怎么走
+## 5 变更记录与远端
 
-1. 受理：产品（技术视角为架构）登记变更号、`specs/INDEX.md`、类型、范围、非目标与验收层级。
-2. 写 spec 与流程点：产品写 `product.md`，设计写 `design.md`，架构写 `frontend.md` 与 `backend.md`，测试写 `test.md`；每份 spec 增「流程点、任务与派单方案」节，并写进 `specs/changes/<CHG-ID>/flow-points.md`。合并方式由写 spec 的角色决定，项目经理不改。
-3. spec 整体评审：验收逐份看一致性、验收标准可执行、前后端接口对得上，只列需修正项；结论 `无问题` 才进开发。
-4. 开发：前端与后端同时做，各写代码与单元、集成测试，两边完成才进测试。
-5. 测试执行：测试跑全量测试、端到端与真机关键路径，结果只留程序产物路径。
-6. 整体验收：验收写四节验收报告，pass 才继续，fail 退回原 owner。
-7. 复盘：验收写，一份 `docs/plan/RETRO-<YYYYMMDD>-<REQ-ID>.md`，不超过 40 行。
-8. 长期 spec 回写：产品写 `product.md`，设计写 `design.md`，测试写 `test.md`，架构写 `frontend.md`、`backend.md` 与 `code-map.md`；回写任务与状态进 `flow-points.md`，回写完成前不算收口。
-9. 二次验收：验收只核对回写内容、本次实现与验收报告三者一致，通过才收口。
-
-## 4 脚本怎么用
-
-框架不设门禁，`scripts/` 只保留六个自检工具：`check-spec-language.mjs`、`check-trace.mjs`、`check-incremental-coverage.mjs`、`measure-perf.mjs`、`measure-net.mjs`、`check-prose-language.mjs`。每个都能单独运行，加 `--self-test` 用内置夹具自检。退出码非 0 时由 owner 判断，不阻断发版。
-
-v2.0 的四个门禁脚本已移到 `docs/framework/archive/scripts/`，不参与现行检查，原因见 `GATES.md` 第 3 节。
-
-## 5 怎么回滚
-
-回滚分四类，先看改动处在哪一层。未提交的单文件改动用 `git restore -- <文件>`；已提交未推送用 `git revert <提交号>`；已推送同样用 `git revert`，不改写历史。运行时开关引起的故障先关开关，再回滚代码。禁止 `git reset --hard`、`git clean -fdx` 与 `git push --force`。回滚后跑一次复验命令，把原因、影响面与恢复时间写进异常记录。
-
-## 6 版本与维护
-
-版本号只有 `VERSION` 一处，变更记录只有 `v2/CHANGELOG.md` 一处，条数口径只有 `MOXIAN.md` 一处。旧版 v1.7.5 的副本在 `archive/v1.7.5/`，只读；v1.7.3 在 `archive/v1.7.3/`。查旧号到新位的索引时按归档原文读，不在现行正文恢复旧号。
+版本变更见仓库根 `CHANGELOG.md`；远端为 `git@github.com:YJM1024/moxian-framework.git`，页面 <https://github.com/YJM1024/moxian-framework>。
