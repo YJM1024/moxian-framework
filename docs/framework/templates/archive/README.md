@@ -1,11 +1,11 @@
 # 归档模板清单
 
-本目录只放已废止模板，保留原文不删除，供对照 v2.0 历史包使用。现行模板见上级 `README.md`。
+本目录只放已废止模板，4 份只读保留，不参与现行计数，也不接入任何流程；现行模板见上级 `README.md`。
 
 | 文件 | 废止于 | 现行替代 |
 |---|---|---|
-| `accept.md` | v2.1.0 | 上级 `accept.md`（四节验收报告） |
-| `delivery.md` | v2.1.0 | 上级 `accept.md`（四节验收报告） |
-| `review.md` | v2.1.0 | 上级 `accept.md` 第 3 节问题与处置（不设第二人签字） |
+| `accept.md` | v2.1.0 | 验收回执（消息，三行：完成了什么、证据路径、下一步） |
+| `delivery.md` | v2.1.0 | 验收回执的证据行（`ACCEPT.md` 已归档，不再产出报告文件） |
+| `review.md` | v2.1.0 | 评审回执（消息，写评审范围、逐份结论与总体结论） |
 
-另有五份 v2.0 模板未移入本目录，在原地保留并加废止首行：`change.md`、`evidence-index.md`、`task-card.md`、`contract-table.md`、`defect-record.md`，原因见上级 `README.md` 第 4 节。
+`README.md` 是本目录索引，随本目录一并保留。其余 14 份旧流程模板已在 `docs/framework/archive/templates-v2.5/`，字节未改：6 份 `spec-*.md`、`change.md`、`contract-table.md`、`evidence-index.md`、`task-card.md`、`component-spec.md`、`defect-record.md`、`fp-coverage.md`、`accept.md`。归档件只作历史对照，不改引用，也不再作为现行模板的输入。

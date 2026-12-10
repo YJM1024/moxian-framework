@@ -1,84 +1,45 @@
-# 墨线框架 v2.5.0
+# 墨线框架 v3.0.0
 
-墨线是一套面向单机、多智能体协作的规格驱动开发框架。它用中文文档定义流程、角色与验收标准，把变更 spec、测试与覆盖率要求写成可检查的条目，供产品、设计、架构、前端、后端与测试在同一个代码仓里分头推进需求。本仓是框架正文的独立仓，v2.0.0 于 2026-11-27 从主仓 simo 的 `docs/framework/` 整体迁入；主仓此后不再维护框架正文，只保留指向本仓的指针。
+墨线是一套面向单机、多智能体协作的规格驱动开发框架，用中文文档固定从需求到交付的流程骨架、八个角色的分工与产物路径。它不绑定某个产品或代码仓，接入方在自己的仓里按 `specs/changes/` 与 `specs/contract/` 放置产物，按本仓给出的骨架推进。
 
-远端为 `git@github.com:YJM1024/moxian-framework.git`，页面为 <https://github.com/YJM1024/moxian-framework>，分支 `main`。
+当前版本 `v3.0.0`，版本号以根目录 `VERSION` 与 `docs/framework/VERSION` 两处为准，正文与变更记录中的版本字样只作展示。远端为 `git@github.com:YJM1024/moxian-framework.git`，页面 <https://github.com/YJM1024/moxian-framework>，分支 `main`。
 
-## 本仓是什么
+## 结构
 
-本仓只放框架本身：规则册、任务矩阵、角色、档位、自检脚本、模板、域增量、适配层，以及 v2 的设计、调研、验收与回滚记录。它不绑定某一个产品或代码仓，接入方按自己的项目建立变更包与测试产物，再引用本仓的条文和验收标准。
+框架按金字塔组织，上层定骨架，下层补细节。
 
-版本号只写在根目录的 `VERSION` 一处，当前为 `v2.5.0`。条文里出现的 `docs/framework/…` 都从本仓根目录起算，克隆后可以直接按路径打开。
+| 层 | 位置 | 内容 |
+|---|---|---|
+| 核心 | `docs/framework/FRAMEWORK-FLOW.md`、`docs/framework/ARTIFACTS.md`、`docs/framework/LONG-TERM-SPEC.md`、`docs/framework/CONCEPTS.md`、`docs/framework/TASK-STATUS.md` | `FRAMEWORK-FLOW.md` 管流程骨架与执行矩阵，`ARTIFACTS.md` 管文件与产物规则，`LONG-TERM-SPEC.md` 管长期 spec，`CONCEPTS.md` 管名词，`TASK-STATUS.md` 管任务、开发任务与进度状态 |
+| 角色 | `docs/framework/roles/` | 八个角色共 8 份文件 |
+| 模板 | `docs/framework/templates/` | `change/`、`long-term/`、`artifacts/` 三套流程模板，现行 42 份，加索引 43 个文件，历史件 30 份，不计入现行计数 |
+| 细则 | `docs/framework/domains/`、`docs/framework/rules/`、`docs/framework/templates/engineering/` | 四份角色工程规范、投入档位与工程模板 |
+| 历史 | `docs/framework/archive/` | v3.0.0 之前的材料，只读 |
 
-## 目录结构
+固定产物是需求文档与状态快照两份。任务与状态由项目经理在上下文用进度表维护，任务拆分与内容写在各角色变更 spec 的「流程点与任务拆分分配」一节；状态快照只在留痕或交接时整份覆盖写，正文是六列进度表；评审、验收、端到端测试与回写验收的结论走回执消息，不落成文件。
 
-```
-moxian-framework/
-├─ README.md              本页
-├─ VERSION                当前版本号
-├─ CHANGELOG.md           v1.0 至 v2.0.0 的版本演进与后续版本指针
-├─ LICENSE                MIT
-├─ docs/framework/
-│  ├─ MOXIAN.md           总册，九章 155 条现行规则，20 条废止条，全册 175 位，附录 A 至 D
-│  ├─ TASK-MATRIX.md      八类任务与执行要求
-│  ├─ ROLES.md            八个角色的索引与跨角色约定
-│  ├─ EFFORT.md           四档投入与取档规则
-│  ├─ GATES.md            自检脚本索引；框架不设门禁
-│  ├─ ADOPTION.md         存量项目迁移到 v2.5 的步骤
-│  ├─ README.md           框架入口与导航
-│  ├─ VERSION             框架版本号，与根目录一致
-│  ├─ domains/            产品设计、前端、后端、测试四个域的增量规则
-│  ├─ templates/          34 份现行模板
-│  ├─ adapters/           适配层
-│  ├─ appendix/           附录 A 模板索引、B 旧号索引、C 修订登记、D 未决项
-│  ├─ v2/                 设计、施工、验收、日志、回滚、调研与来源
-│  ├─ accept/             历史验收记录
-│  ├─ absorb/             吸收记录
-│  └─ archive/            历史版本副本与归档脚本，只读
-├─ scripts/               5 个自检脚本，另有 docs/framework/scripts/ 的散文检查器
-└─ examples/              v1.7.3 时期的参考输入与验收记录
-```
+## 目录入口
 
-`docs/framework/archive/` 下有两份历史快照：`v1.7.3/` 是本仓 v2 之前的全部文档，`v1.7.5/` 是主仓归档的十二章正文副本与索引，两者都按搬迁时的字节原样保留。`archive/scripts/` 放 v2.0 的四个门禁脚本，只作历史对照。
+| 路径 | 用途 |
+|---|---|
+| `README.md` | 本页，仓库入口 |
+| `CHANGELOG.md` | 版本变更记录 |
+| `VERSION` | 当前版本号，一行 |
+| `docs/framework/README.md` | 框架入口，分层、目录与维护规则 |
+| `docs/framework/FRAMEWORK-FLOW.md` | 流程骨架与执行矩阵 |
+| `docs/framework/roles/` | 角色层 |
+| `docs/framework/templates/` | 模板层 |
+| `docs/framework/domains/` | 四份角色工程规范 |
+| `docs/framework/rules/` | 通用工作规则 |
+| `docs/framework/archive/` | 历史层 |
+| `LICENSE` | MIT 许可 |
 
 ## 怎么用
 
-第一次进入先读 `docs/framework/README.md`，它回答每个文件管什么、一次变更怎么走、脚本怎么用、出问题怎么回滚。之后按四步推进。
+1. 先读 `docs/framework/FRAMEWORK-FLOW.md`，确认三阶段、八个角色与执行矩阵；文件位置与固定产物路径见 `docs/framework/ARTIFACTS.md`。
+2. 按 `docs/framework/README.md` 的目录表找到角色文件、模板与角色工程规范。
+3. 在接入仓建立 `specs/changes/<CHG-ID>/`，照模板写需求文档与变更 spec，按三阶段推进。
 
-1. 判任务类型：读 `docs/framework/TASK-MATRIX.md`，定任务类型与执行要求；档位按 `docs/framework/EFFORT.md` 取。
-2. 建变更包：在 `specs/changes/<CHG-ID>/` 下按角色写 spec，产品视角五份、技术视角三份；owner 按 `docs/framework/ROLES.md`。
-3. 写验收标准：每个功能点的验收标准与端到端用例在开工前完成，写不出可执行标准的不开工。
-4. 测试与收口：跑全量单元、集成、端到端与真机关键路径，单元与集成覆盖率各不低于 95%；收口由验收写四节验收报告与复盘。
+## 与 v2.5 的关系
 
-已有项目迁到 v2.5 时先读 `docs/framework/ADOPTION.md`，它给出迁移步骤与回退方式。旧规则号到新规则位的映射在归档里，查历史引用用索引，不在正文恢复旧号。
-
-框架不设门禁。`scripts/` 的五个自检工具与 `docs/framework/scripts/check-prose-language.mjs` 只作自检，退出码非 0 由 owner 判断，不阻断发版。
-
-## v2 与 v1.7.5 的关系
-
-v2.0.0 是对 v1.7.5 的结构性重写。v2.1 把角色与文书收敛为七角色自证、一份验收报告；v2.2 恢复验收角色，v2.3 改九段流程，v2.5 增执行者配置核对、停摆判定与签字顺序。规则册从十三章加附录改为九章加附录 A 至 D，现行 155 条，另有 20 条废止条保留原编号，全册 175 位。
-
-| 维度 | v1.7.5 | v2.5.0 |
-|---|---|---|
-| 章数 | 13 章加附录 | 9 章加附录 A 至 D |
-| 条数 | 285 条 | 155 条现行，20 条废止条保留编号 |
-| 规则编号 | 旧式章号加序号 | 三段式 `MXV2-<章>-<序号>` |
-| 规则字段 | 验收标准与执行混写 | 六字段固定，验收标准与执行分开 |
-| 角色 | 8 个 | 8 个，含项目经理与验收 |
-| 状态 | 需求点五档与任务五状态并存 | 流程点五值：未开始、进行中、已完成、阻塞、已取消 |
-| 门禁 | 名册与逐条标准混排 | 不设门禁，脚本只作自检 |
-| 验收 | 验收角色签字 | owner 自证，验收评审并签字，验收写四节报告 |
-
-处理细节写在 `docs/framework/v2/CHANGELOG.md`，迁移步骤写在 `docs/framework/ADOPTION.md`，v1.7.5 原文在 `docs/framework/archive/v1.7.5/`。
-
-## 版本与变更记录
-
-`VERSION` 是版本号的唯一出处，当前为 `v2.5.0`。根目录 `CHANGELOG.md` 汇总 v1.0 至 v2.0.0 的演进与后续版本指针，`docs/framework/v2/CHANGELOG.md` 记录 v2 的结构性变更与差异摘要，两者不互相抄写条文。
-
-## 已知边界
-
-`examples/` 是 v1.7.3 时期随仓带入的存量件，按当时平铺的 `docs/` 布局读取文件，v2.5 正文不依赖它。`scripts/` 的五个自检脚本按本仓布局运行，不依赖接入仓。
-
-`docs/framework/archive/` 下的两份历史快照与归档脚本只读，不参与 v2.5 的判定，内部链接按各自当时的布局解释。
-
-许可沿用源仓的 MIT 许可，见 `LICENSE`；如需更换许可方式，应先取得著作权人确认。
+v3.0.0 以固定框架流程重建，核心内容分在 `docs/framework/` 下的五份文件里：`FRAMEWORK-FLOW.md` 管流程骨架与执行矩阵，`ARTIFACTS.md` 管文件与产物规则，`LONG-TERM-SPEC.md` 管长期 spec，`CONCEPTS.md` 管名词，`TASK-STATUS.md` 管任务与状态。v2.5 的规则册、任务矩阵、角色索引、附录、自检脚本与历史材料已归档到 `docs/framework/archive/`，保留原文件名，只读；现行流程不引用其中条目，查旧材料按归档原文读。

@@ -1,8 +1,8 @@
 # 变更记录
 
-本文件汇总墨线框架从 v1.0 到 v2.0.0 的版本演进。v1.x 条目取自源仓 `docs/framework/README.md` 的版本说明与 `docs/framework/MOXIAN.md` 附录 D 表 D-2，v2.0.0 条目取自 `docs/framework/v2/CHANGELOG.md` 与本次迁移记录，日期沿用原记录，均为 2026 年。
+本文件汇总墨线框架从 v1.0 到 v3.0.0 的版本演进。v1.x 条目取自源仓 `docs/framework/README.md` 的版本说明与 `docs/framework/MOXIAN.md` 附录 D 表 D-2，v2.0.0 条目取自 `docs/framework/archive/v2.0-process/CHANGELOG.md` 与本次迁移记录，日期沿用原记录，均为 2026 年。
 
-v2.1.0 的变更见 `docs/framework/v2/CHANGELOG.md` 的 v2.1.0 条目，本文件不重复。
+v2.1.0 的变更见 `docs/framework/archive/v2.0-process/CHANGELOG.md` 的 v2.1.0 条目，本文件不重复。
 
 v2.2.0 的变更见同文件 v2.2.0 条目，本文件不重复。
 
@@ -10,7 +10,7 @@ v2.2.2 的变更见同文件 v2.2.2 条目，本文件不重复。
 
 v2.2.1 的变更见同文件 v2.2.1 条目，本文件不重复。
 
-v2.3.0 的九段流程与 v2.3.1 的角色文件拆分见 `docs/framework/v2/CHANGELOG.md` 的对应条目，本文件不重复。
+v2.3.0 的九段流程与 v2.3.1 的角色文件拆分见 `docs/framework/archive/v2.0-process/CHANGELOG.md` 的对应条目，本文件不重复。
 
 v2.3.3 的 30 项一致性整改与散文检查器见同文件 v2.3.3 条目，本文件不重复。
 
@@ -20,7 +20,7 @@ v2.4.0 的角色书写规范与流程点分节绑定见同文件 v2.4.0 条目�
 
 v2.4.2 的兼容变更（取消 spec 链上的 sha256 登记）见同文件 v2.4.2 条目，本文件不重复。
 
-v2.5.0 的执行者配置核对、停摆判定、签字顺序与复看规则见 `docs/framework/v2/CHANGELOG.md` 的 v2.5.0 条目，本文件不重复。
+v2.5.0 的执行者配置核对、停摆判定、签字顺序与复看规则见 `docs/framework/archive/v2.0-process/CHANGELOG.md` 的 v2.5.0 条目，本文件不重复。
 
 v2.4.1 的 `tech.md` 技术点分节与六份 spec 三块结构见同文件 v2.4.1 条目，本文件不重复。
 
@@ -28,11 +28,15 @@ v2.3.5 的去哈希、spec 按流程点分节与会话按阶段轮换见同文�
 
 
 
-v2.3.0 的九段流程与二次验收见 `docs/framework/v2/CHANGELOG.md`。
+v2.3.0 的九段流程与二次验收见 `docs/framework/archive/v2.0-process/CHANGELOG.md`。
+
+## v3.0.0（2026-12-09）
+
+以固定框架流程重建的版本。`docs/framework/FRAMEWORK-FLOW.md` 成为唯一核心，三阶段流程、八角色职责、固定产物清单与执行矩阵都写在核心一处；角色层改为八个角色共 16 份文件；模板分为 `change/`、`long-term/`、`artifacts/`、`engineering/` 与 `workspace/` 五类；旧 v2.5 的规则册、任务矩阵、角色索引、附录、脚本与历史材料归档到 `docs/framework/archive/v2.5.0/`，只读保留。`VERSION` 升到 `v3.0.0`。
 
 ## v2.0.0（2026-11-27）
 
-框架正文迁入独立仓的版本。规则册从十三章加附录改为九章加附录 A 至附录 D，条目从 285 条收到 158 条：改写 203 条、合并 56 条、保留 23 条、删除 3 条，118 条被吸收后不再单独成条；每条改为规则、判据、执行、层级、依据、适用六字段，执行字段取 `script:` 或 `ai-review:` 两种写法。角色从 8 个收到 7 个并新增调研员，需求点与任务卡的状态统一为草稿、完成、实现中、通过四值。原无判据的 24 条门禁全部归位，14 条转脚本、10 条转人工，零旁路；门禁脚本共 18 个。旧号到新位的索引写在总册附录 B，存量变更包继续有效，迁移步骤见 `docs/framework/ADOPTION.md`。
+框架正文迁入独立仓的版本。规则册从十三章加附录改为九章加附录 A 至附录 D，条目从 285 条收到 158 条：改写 203 条、合并 56 条、保留 23 条、删除 3 条，118 条被吸收后不再单独成条；每条改为规则、判据、执行、层级、依据、适用六字段，执行字段取 `script:` 或 `ai-review:` 两种写法。角色从 8 个收到 7 个并新增调研员，需求点与任务卡的状态统一为草稿、完成、实现中、通过四值。原无判据的 24 条门禁全部归位，14 条转脚本、10 条转人工，零旁路；门禁脚本共 18 个。旧号到新位的索引写在总册附录 B，存量变更包继续有效，迁移步骤见 `docs/framework/rules/ADOPTION.md`。
 
 仓结构同期调整：v2 之前的文件整体移入 `docs/framework/archive/v1.7.3/`，主仓归档的十二章副本落在 `docs/framework/archive/v1.7.5/`，v2 正文按主仓原路径放在 `docs/framework/` 下，条文里的 `docs/framework/…` 自引用因此不再需要换算。`VERSION` 升到 `v2.0.0`。v1.7.3 时期随仓的 `scripts/` 与 `examples/` 原样保留，v2 正文不依赖它们。
 
