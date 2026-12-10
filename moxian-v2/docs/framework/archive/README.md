@@ -8,8 +8,8 @@
 | `v1.7.5/` | 主仓 `docs/framework/archive/v1.7.5/` | v1.7.5 | 十二章正文副本与 `INDEX.md`，是 v2 改写的直接基线 |
 | `v2.0-process/` | 原 `docs/process/` | v2.0 | 35 份过程文档与调研来源，含设计、实施、日志、回滚、研究与来源摘录 |
 | `v2.5.0/` | 原 `docs/framework/` 根层与历史子目录 | v2.5.0 | 旧规则册 `MOXIAN.md`、`EFFORT.md`、`GATES.md`，任务矩阵、角色索引、旧角色卡、附录、验收与吸收材料、旧采纳说明、根层脚本与 examples |
-| `v2.5.4/` | 原 `moxian-v2/` 全量内容 | v2.5.4 | v2.5.4 全套原文快照，含当时 `docs/framework/`、`scripts/`、`examples/`，只读 |
 | `templates-v2.5/` | 原 `docs/framework/templates/` | v2.5.0 | 14 份旧流程模板，含 6 份 `spec-*.md`、`change.md`、`contract-table.md`、`evidence-index.md`、`task-card.md`、`component-spec.md`、`defect-record.md`、`fp-coverage.md`、`accept.md` |
+| `templates-v2.5/long-term-v3/` | 原 `docs/framework/templates/` 的旧长期 spec 模板 | v2.5.0 | 6 份旧长期 spec 模板：`product.md`、`design.md`、`frontend.md`、`backend.md`、`test.md`、`code-map.md` |
 
 ## 归档脚本说明
 

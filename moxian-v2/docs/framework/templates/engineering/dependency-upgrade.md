@@ -2,7 +2,7 @@
 
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于核心固定产物清单。
 版本：v1.0，2026-11-25。状态：active。
-落点：本清单随 `specs/changes/<CHG-ID>/` 作为附件存放；结论写进 `specs/changes/<CHG-ID>/tech.md` 的「依赖与外部服务」节，长期内容回写 `specs/contract/<域代码>/backend.md` 的同名节。
+落点：本清单随 `specs/changes/<CHG-ID>/` 作为附件存放；结论写进 `specs/changes/<CHG-ID>/backend.md` 的「依赖与外部服务」节，长期内容回写后端角色树入口 `specs/contract/backend/INDEX.md` 及其对应功能点文件（模板 `templates/long-term/FP-backend.md`）。
 
 ## 1 用途与何时用
 

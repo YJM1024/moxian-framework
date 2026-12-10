@@ -3,7 +3,7 @@
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于核心固定产物清单。
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是一个变更或一个页面的无障碍检查记录，一次检查填一份，覆盖七项检查、WCAG 2.2 AA 补充条目、数值阈值与豁免登记四类。
-落点：`docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`（模板 `artifacts/ACCEPT.md`）第 2 节测试结果的证据行与第 4 节结论；长期结论并入 `specs/contract/<域代码>/design.md`（模板 `long-term/design.md`）的「令牌与可访问性」节。
+落点：`docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`（模板 `artifacts/ACCEPT.md`）第 2 节测试结果的证据行与第 4 节结论；长期结论并入设计角色树入口 `specs/contract/design/INDEX.md`（模板 `templates/long-term/INDEX-role.md`）的「原则与设计规范」节，功能点级结论写进对应功能点文件（模板 `templates/long-term/FP-design.md`）的「令牌与可访问性」节。
 
 ## 1 使用条件
 

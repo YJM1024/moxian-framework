@@ -3,10 +3,10 @@
 
 | 字段 | 取值 |
 |---|---|
-| 变更号 | `<CHG-域代码-001>` |
+| 变更号 | `<CHG-F01-001>` |
 | 文件类型 | `design` |
 | owner 角色 | 设计 |
-| 输入文件 | `specs/changes/<CHG-ID>/product.md`、`specs/contract/<域代码>/design.md` |
+| 输入文件 | `specs/changes/<CHG-ID>/product.md`、设计角色树入口 `specs/contract/design/INDEX.md` |
 | 更新时间 | `<YYYY-MM-DD>` |
 
 ## 一、总体方案
@@ -57,7 +57,7 @@
 
 ## 三、回写层级 spec 方案
 ### 回写目标章节
-> 填写说明：写回写到 `specs/contract/<域代码>/design.md` 的哪些章节，逐条列出。
+> 填写说明：写回写到设计角色树（入口 `specs/contract/design/INDEX.md`）的哪些章节，逐条列出。
 - `<回写章节与内容>`
 - `<需要新增或合并的条目>`
 ### 待验证的设计决策

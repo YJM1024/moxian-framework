@@ -3,7 +3,7 @@
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于核心固定产物清单。
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是一个变更或一个页面的本地化检查记录，一次检查填一份，覆盖语言清单、词条键、格式、伪本地化与缺键回退五类。
-落点：`docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 第 2 节测试结果的本地化证据行与第 4 节结论；长期结论并入 `specs/changes/<CHG-ID>/design.md` 与 `specs/contract/<域代码>/design.md` 的「令牌与可访问性」节。
+落点：`docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 第 2 节测试结果的本地化证据行与第 4 节结论；长期结论并入 `specs/changes/<CHG-ID>/design.md` 与设计角色树（入口 `specs/contract/design/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-design.md`）。
 
 ## 1 使用条件
 

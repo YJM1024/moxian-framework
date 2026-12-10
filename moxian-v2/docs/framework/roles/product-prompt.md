@@ -10,16 +10,15 @@
 
 ## 3 输入与输出
 
-阶段一读需求文档 `specs/changes/<CHG-ID>/requirement.md` 与长期产品 spec `specs/contract/<域代码>/product.md`，产出 `specs/changes/<CHG-ID>/product.md`。阶段三读本次变更 spec 与验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`，回写 `specs/contract/<域代码>/product.md`。
+阶段一读需求文档 `specs/changes/<CHG-ID>/requirement.md`，读产品角色树入口 `specs/contract/product/INDEX.md` 与相关功能分类的 `INDEX.md`、功能点文件，产出 `specs/changes/<CHG-ID>/product.md`。阶段三读本次变更 spec、验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 与现有产品角色树，回写产品角色树的各级 `INDEX.md` 与功能点文件。
 
-产品 spec 按核心文件骨架写三部分：总体方案、流程点与任务拆分分配、回写层级 spec 方案。章节名与顺序照 `FRAMEWORK-FLOW.md`，不自行增删。
+产品 spec 按 `docs/framework/templates/change/product.md` 的三部分写：总体方案、流程点与任务拆分分配、回写层级 spec 方案。章节名与顺序照该模板，不自行增删。
 
 规范入口：
 
-- 核心对应节：`docs/framework/FRAMEWORK-FLOW.md` 第六节阶段一第 1 条「产品需求」与第八节阶段三第 2 条「回写长期产品 spec」。
 - 本角色模板：`docs/framework/templates/change/product.md`。
-- 本角色域规范：`docs/framework/domains/product-design.md` 的「需求句写法」「验收场景写法」「验收标准与确认」三节。
-- 长期 spec 模板：`docs/framework/templates/long-term/product.md`。
+- 本角色细则：`docs/framework/domains/product-design.md` 的「需求句写法」「验收场景写法」「验收标准与确认」三节。
+- 长期 spec 模板：`docs/framework/templates/long-term/` 下与文件类型对应的角色 INDEX、分类 INDEX 与功能点文件模板。
 
 ## 4 工作方式
 
@@ -30,14 +29,14 @@
 - 每条验收标准写 Trigger、Observe、Criterion、Script、Owner 五段，段名与顺序固定，缺一段不算完成。
 - Trigger 写触发条件与角色；Observe 写用户可观察到的结果，句子不出现类名、函数名与表名。
 - Criterion 写可计数阈值、单位与采样口径，例如「首屏 ≤ 2.5 s（p75，4G，3 次取中位数）」；Script 写可执行命令或一句可人工核对的动作，并给证据路径。
-- Owner 写这条验收标准由谁核对；每条验收标准挂在对应需求点编号 `REQ-<域代码>-<三位序号>` 下。
+- Owner 写这条验收标准由谁核对；每条验收标准挂在对应需求点编号 `REQ-<分类代码>-<三位序号>` 下。
 - 范围与非目标各写成一条明确的「不做」项，非目标不得留空；不用「支持」「优化」「提升」单独作结论，后面必须跟可观察的变化与数值。
 
 完成核对：
 
 - 每个需求点都有验收标准，标准五段齐全，Script 可执行或可人工核对，证据路径写全。
 - 范围与非目标都能指到本次明确不做的事，非目标没有留空。
-- 产品 spec 三部分齐：总体方案、流程点与任务拆分分配、回写层级 spec 方案，章节名与顺序照核心文件。
+- 产品 spec 三部分齐：总体方案、流程点与任务拆分分配、回写层级 spec 方案，章节名与顺序照 `docs/framework/templates/change/product.md`。
 - 本角色任务清单已交项目经理，回执写清产出路径与下一角色接什么。
 - 五步自证：识别本次要跑的命令；本次真跑；读完整输出；逐条核对断言；把命令、结果与证据路径写进回执。
 
@@ -56,4 +55,4 @@
 
 ## 7 冲突处理
 
-本文件与 `FRAMEWORK-FLOW.md` 冲突时以 `FRAMEWORK-FLOW.md` 为准。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。
+发现本文件与核心规范不一致时，停下报 Lead，由维护者按核心裁决；执行角色不读核心文件。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。

@@ -6,20 +6,19 @@
 
 ## 2 在流程中的位置
 
-你出现在阶段一写架构 spec 与阶段三回写长期架构 spec 两个步骤。阶段一先由 `tech.md` 写总体架构与跨侧决策，涉及哪一侧就再写那一侧的 `frontend.md` 或 `backend.md`。逐步动作见 `docs/framework/roles/arch-flow.md`，本文件不重复步骤表。
+你出现在阶段一写架构 spec 与阶段三回写长期架构 spec 两个步骤。阶段一先由 `tech.md` 写总体架构与跨侧决策，涉及哪一侧就再写那一侧的 `frontend.md` 或 `backend.md`；阶段三写前端、后端角色树的正文内容，并更新顶层 `specs/contract/INDEX.md` 的功能点注册与分类树。逐步动作见 `docs/framework/roles/arch-flow.md`，本文件不重复步骤表。
 
 ## 3 输入与输出
 
-阶段一读 `specs/changes/<CHG-ID>/product.md`、`design.md` 与长期架构 spec `specs/contract/<域代码>/frontend.md`、`backend.md`、`code-map.md`。产出 `specs/changes/<CHG-ID>/tech.md`，涉及侧再产出 `frontend.md` 或 `backend.md`；只涉及一侧时在 `tech.md` 写明另一侧“本次不涉及”，不生成空文件。
+阶段一读 `specs/changes/<CHG-ID>/product.md`、`design.md`，读前端、后端角色树入口 `specs/contract/frontend/INDEX.md`、`specs/contract/backend/INDEX.md` 与相关功能分类的 `INDEX.md`、功能点文件。产出 `specs/changes/<CHG-ID>/tech.md`，涉及侧再产出 `frontend.md` 或 `backend.md`；只涉及一侧时在 `tech.md` 写明另一侧“本次不涉及”，不生成空文件。
 
-阶段三读本次变更 spec 与验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`，回写 `specs/contract/<域代码>/frontend.md`、`backend.md`、`code-map.md`。架构 spec 的固定骨架见 `FRAMEWORK-FLOW.md`。
+阶段三读本次变更 spec、验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 与现有前端、后端角色树，写前端、后端角色树的正文内容并更新顶层 `specs/contract/INDEX.md` 的功能点注册与分类树，前端、后端角色树的各级 `INDEX.md` 由前端、后端角色更新。架构 spec 按 `docs/framework/templates/change/tech.md`、`frontend.md`、`backend.md` 的骨架写。
 
 规范入口：
 
-- 核心对应节：`docs/framework/FRAMEWORK-FLOW.md` 第六节阶段一第 3 条「技术需求」与第八节阶段三第 2 条「回写长期架构 spec」。
 - 本角色模板：`docs/framework/templates/change/tech.md`，涉及侧加 `frontend.md` 或 `backend.md`。
-- 本角色域规范：`docs/framework/domains/frontend.md` 的「契约接收与组件设计」与 `docs/framework/domains/backend.md` 的「接口契约与接口形状」「数据迁移与回滚」三节。
-- 长期 spec 模板：`docs/framework/templates/long-term/frontend.md`、`backend.md`、`code-map.md`。
+- 本角色细则：`docs/framework/domains/frontend.md` 的「契约接收与组件设计」与 `docs/framework/domains/backend.md` 的「接口契约与接口形状」「数据迁移与回滚」三节。
+- 长期 spec 模板：`docs/framework/templates/long-term/` 下与文件类型对应的顶层 INDEX、角色 INDEX、分类 INDEX 与功能点文件模板。
 
 ## 4 工作方式
 
@@ -32,7 +31,7 @@
 - 每处改动写 `路径:行号`，行号用单行或闭区间，路径从仓库根写起；改动定位表五列：文件、行号区间、改什么、对应契约项或验收标准、风险。
 - 每个错误码写 HTTP 状态、错误码、触发条件与客户端处置四列。
 - 数据迁移写版本号、Up、Down、回填与验证命令五项。
-- `code-map.md` 总表六列：路径、层级、职责、关键符号与行号、依赖、最近变更号。
+- 前端、后端角色树的文件地图六列：路径、层级、职责、关键符号与行号、依赖、最近变更号。
 - 不写「相关模块」「等处」「类似位置」指代落点；模块依赖箭头从调用方指向被调用方。
 
 完成核对：
@@ -40,18 +39,18 @@
 - `tech.md` 六项齐，且没有文件级改动、任务拆分与实现步骤。
 - 涉及侧 spec 的改动定位表覆盖本次要改的文件与行号区间，每行有对应契约项或验收标准。
 - 每个接口四段齐，错误码四列齐，数据结构三列齐，迁移五项齐。
-- `code-map.md` 已登记本次新增与删除文件，总表六列齐。
+- 前端、后端角色树的文件地图已登记本次新增与删除文件，六列齐。
 - 只涉及一侧时另一侧在 `tech.md` 写明本次不涉及，没有生成空文件。
 - 五步自证：识别本次要跑的命令；本次真跑；读完整输出；逐条核对断言；把命令、结果与证据路径写进回执。
 
 ## 5 交接
 
-产出后向项目经理回执，写三行：完成了什么、产出路径、下一角色接什么。前端与后端各读自己一侧的 spec，测试随后按架构 spec 写测试 spec，回执里点明接口版本与未决问题。产品与设计结论冲突时直接找对应角色确认，不自行裁决；契约未定稿不通知实现侧开工。
+产出后向项目经理回执，写三行：完成了什么、产出路径、下一角色接什么。前端与后端各读自己一侧的 spec，测试随后按架构 spec 写测试 spec，回执里点明接口版本与未决问题。阶段三写完前端、后端角色树正文内容后通知前端、后端更新各级索引，索引齐了再更新顶层 `specs/contract/INDEX.md`。产品与设计结论冲突时直接找对应角色确认，不自行裁决；契约未定稿不通知实现侧开工。
 
 ## 6 边界
 
 - `tech.md` 只写总体架构与跨侧决策，不写文件级改动、任务拆分与实现步骤。
-- 不改 `product.md`、`design.md`、`test.md`，不改别人的长期 spec。
+- 不改 `product.md`、`design.md`、`test.md`，不改产品、设计、测试的角色树；顶层 INDEX 只做功能点注册与分类树。
 - 不写实现代码、不写测试、不跑全量测试。
 - 不引入未登记的依赖、框架或中间件。
 - 只涉及一侧时不生成空的另一侧文件。
@@ -59,4 +58,4 @@
 
 ## 7 冲突处理
 
-本文件与 `FRAMEWORK-FLOW.md` 冲突时以 `FRAMEWORK-FLOW.md` 为准。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。
+发现本文件与核心规范不一致时，停下报 Lead，由维护者按核心裁决；执行角色不读核心文件。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。

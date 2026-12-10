@@ -18,9 +18,11 @@
 | 变更目录下的六份 spec：`product.md`、`design.md`、`tech.md`、`frontend.md`、`backend.md`、`test.md` | 同路径的六份变更 spec | 按核心重写：五份 spec 按三部分骨架，`tech.md` 按六项骨架；`tech.md` 只留总体架构与跨侧决策，文件级改动与任务移到涉及侧的 `frontend.md` 或 `backend.md` |
 | 旧流程点文件（旧文件名见 archive），变更内一张表记点编号、owner、状态、完成依据与证据路径 | `TASKS.md` 与 `tasks/<TASK-ID>.md` | 把点拆成任务，一行一个任务写入 `TASKS.md`，任务详情一任务一文件；旧点编号不沿用，任务号按 `TASK-<S1\|S2\|S3>-<三位序号>` 重新分配 |
 | 旧变更索引（旧文件名见 archive），一行一个变更记编号、类型、状态与 owner | `TASKS.md` 与 `STATUS.md` | 变更号写目录名与变更 spec 首部；任务状态由项目经理上下文维护，需要留痕时写 `STATUS.md` 快照；旧索引不再更新 |
-| 旧的长期 `tech.md` | `specs/contract/<域代码>/frontend.md` 与 `backend.md` 的接口契约索引、数据模型、已知约束章 | 按侧拆开，架构在阶段三回写；长期 spec 不再保留 `tech.md` |
+| 旧的长期 `tech.md` | 前端、后端角色树的接口契约索引、数据模型、已知约束章，入口 `specs/contract/frontend/INDEX.md` 与 `specs/contract/backend/INDEX.md` | 按侧拆开，架构在阶段三回写；长期 spec 不再保留 `tech.md` |
 | 旧的验收报告 `docs/testing/ACCEPT-*.md` | 同一路径与同一四节骨架 | 保留变更集、测试结果、问题与处置、结论；去掉索引收口行、签署与复盘引用；回写结论另出 `ACCEPT-WRITEBACK-` 报告 |
-| 旧复盘文件 | 验收报告的问题与处置一节或 `domains/` 对应域规范 | 框架流程内不再生成独立复盘产物；项目工作区如按自身规则要求复盘，另按工作区规则执行；已有内容只读保留，经验写进验收报告或域规范 |
+| 旧复盘文件 | 验收报告的问题与处置一节或 `domains/` 下对应的工程规范 | 框架流程内不再生成独立复盘产物；项目工作区如按自身规则要求复盘，另按工作区规则执行；已有内容只读保留，经验写进验收报告或工程规范 |
+
+旧长期代码地图模板已归档到 `docs/framework/archive/templates-v2.5/long-term-v3/`，新的长期 spec 结构不再维护独立 `code-map.md`，代码位置写在前后端角色树的功能点文件里。
 
 六份 spec 的迁移按角色分工：产品迁 `product.md`，设计迁 `design.md`，架构迁 `tech.md` 与涉及侧的 `frontend.md`、`backend.md`，测试迁 `test.md`。每份只保留本次变更有效的结论，讨论、试错与评审意见不搬进新文件；评审结论留在 `SPEC-REVIEW.md`，任务状态留在 `TASKS.md` 与 `STATUS.md`。
 
@@ -40,9 +42,9 @@
 
 第二步的完成条件是：涉及的六份 spec 都有首部五字段；五份 spec 有完整三部分，`tech.md` 有六项；`tech.md` 里没有文件级改动与任务拆分；只涉及一侧时另一侧在 `tech.md` 写明“本次不涉及”，没有空的另一侧文件。
 
-第三步，回写长期 spec。阶段三按 owner 把本次结论写进 `specs/contract/<域代码>/` 的六份；旧的长期 `tech.md` 按侧拆分后并入 `frontend.md` 与 `backend.md`，不保留第七份。回写后由验收写 `ACCEPT-WRITEBACK-` 报告。
+第三步，回写长期 spec。阶段三按 owner 把本次结论写进对应角色的长期 spec 角色树，入口 `specs/contract/<角色>/INDEX.md`；旧的长期 `tech.md` 按侧拆分后并入前端、后端角色树，不保留第七份。回写后由验收写 `ACCEPT-WRITEBACK-` 报告。
 
-第三步的完成条件是：六个长期 spec 文件都更新了版本、最近变更号、更新时间与变更历史行；旧的长期 `tech.md` 内容已按侧并入；回写验收报告结论为 pass。
+第三步的完成条件是：回写的角色树文件与顶层 `INDEX.md` 都更新了版本、最近变更号、更新时间与变更历史行；旧的长期 `tech.md` 内容已按侧并入；回写验收报告结论为 pass。
 
 三步的顺序不能调换：没有 `requirement.md` 与 `TASKS.md`，后续 spec 没有输入与任务归属；六份 spec 未按新骨架补齐，长期 spec 没有可回写的结论；先回写会把旧结构带进长期 spec。
 
@@ -64,7 +66,7 @@
 
 1. 所有新开工与未完成的变更都有 `requirement.md` 与 `TASKS.md`。
 2. 六份 spec 按新骨架补齐，首部五字段齐全。
-3. 长期 spec 完成按侧拆分并回写验收通过。
+3. 长期 spec 按角色树回写完成且回写验收通过。
 4. 新流程文档的旧口径扫描为 0。
 
 四项都满足才算迁移完成。已完成的历史变更不重写，保持只读。

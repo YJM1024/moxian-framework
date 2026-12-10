@@ -3,36 +3,33 @@
     为新需求初始化变更目录。
 
 .DESCRIPTION
-    在 specs/changes/<CHG-ID>/ 下建立变更目录与空的 tasks/ 子目录；传入 -NewDomain 时
-    同时建立 specs/contract/<域代码>/ 目录。默认不生成任何文档，传入 -WithRequirement 时
-    只按 templates/artifacts/requirement.md 生成需求骨架。
+    在 specs/changes/<CHG-ID>/ 下建立变更目录与空的 tasks/ 子目录。默认不生成任何文档，
+    传入 -WithRequirement 时只按 templates/artifacts/requirement.md 生成需求骨架。
+    长期 spec 按角色树放在 specs/contract/<角色>/ 下，由各角色按模板自行建立，本脚本不建。
     其余文件由各角色在轮到自己时按 docs/framework/templates/ 下对应模板自行创建。
     模板位置按脚本自身位置解析，与当前工作目录无关。
 
 .PARAMETER ChangeId
-    变更号，格式 CHG-<域代码>-<三位序号>，例如 CHG-ORDER-001；域代码只用大写字母。
-
-.PARAMETER NewDomain
-    同时建立 specs/contract/<域代码>/ 目录，不预建六份长期 spec。
+    变更号，格式 CHG-<一级分类代码>-<三位序号>，例如 CHG-F01-001；分类代码只用大写字母与数字。
 
 .PARAMETER ProjectRoot
     项目根目录，默认当前目录。脚本只在它下面读写。
 
 .PARAMETER WithRequirement
     只为需求方生成 requirement.md 骨架，内容来自 templates/artifacts/requirement.md，
-    替换变更号、域代码与当天日期；默认关闭。
+    替换变更号、分类代码与当天日期；默认关闭。
 
 .PARAMETER WhatIf
     只打印将创建的目录与文件，不写任何文件。
 
 .EXAMPLE
-    pwsh -NoProfile -File .\docs\framework\scripts\new-change.ps1 -ChangeId CHG-ORDER-001
+    pwsh -NoProfile -File .\docs\framework\scripts\new-change.ps1 -ChangeId CHG-F01-001
 
 .EXAMPLE
-    pwsh -NoProfile -File .\docs\framework\scripts\new-change.ps1 -ChangeId CHG-PAY-002 -NewDomain -ProjectRoot D:\work\shop
+    pwsh -NoProfile -File .\docs\framework\scripts\new-change.ps1 -ChangeId CHG-F02-002 -ProjectRoot D:\work\shop
 
 .EXAMPLE
-    pwsh -NoProfile -File .\docs\framework\scripts\new-change.ps1 -ChangeId CHG-AUTH-003 -WithRequirement -WhatIf
+    pwsh -NoProfile -File .\docs\framework\scripts\new-change.ps1 -ChangeId CHG-F03-003 -WithRequirement -WhatIf
 
 .NOTES
     退出码：0 成功；2 用法错误（参数不合法、项目根或模板缺失）；3 目标目录已存在；1 创建失败。
@@ -42,8 +39,6 @@
 param(
     [Parameter(Mandatory)]
     [string]$ChangeId,
-
-    [switch]$NewDomain,
 
     [string]$ProjectRoot = (Get-Location).Path,
 
@@ -67,7 +62,7 @@ function Convert-TemplateContent {
     param(
         [Parameter(Mandatory)][string]$Text,
         [Parameter(Mandatory)][string]$ChangeId,
-        [Parameter(Mandatory)][string]$Domain,
+        [Parameter(Mandatory)][string]$CategoryCode,
         [Parameter(Mandatory)][string]$Today
     )
 
@@ -104,10 +99,9 @@ function Convert-TemplateContent {
     $result = $lines -join "`n"
     if ($endsWithNewline) { $result += "`n" }
 
-    $result = $result.Replace('<CHG-域代码-三位序号>', $ChangeId)
-    $result = $result.Replace('<CHG-域代码-001>', $ChangeId)
+    $result = $result -replace '<CHG-[^>]*>', $ChangeId
     $result = $result.Replace('<CHG-ID>', $ChangeId)
-    $result = $result.Replace('<域代码>', $Domain)
+    $result = $result.Replace('<分类代码>', $CategoryCode)
     $result = $result.Replace('<YYYY-MM-DD>', $Today)
 
     return $result
@@ -125,13 +119,13 @@ function Move-CreatedTree {
     Move-Item -LiteralPath $Source -Destination $DestParent -ErrorAction Stop
 }
 
-if ($ChangeId -cnotmatch '^CHG-([A-Z]+)-([0-9]{3})$') {
+if ($ChangeId -cnotmatch '^CHG-[A-Z0-9]+-\d{3}$') {
     Fail -Code 2 -Message @(
         "变更号不合法：$ChangeId",
-        '格式应为 CHG-<域代码>-<三位序号>，域代码只用大写字母，例如 CHG-ORDER-001。'
+        '格式应为 CHG-<一级分类代码>-<三位序号>，分类代码只用大写字母与数字，例如 CHG-F01-001。'
     )
 }
-$domain = $Matches[1]
+$categoryCode = ($ChangeId -split '-')[1]
 
 if ([string]::IsNullOrWhiteSpace($ProjectRoot) -or -not (Test-Path -LiteralPath $ProjectRoot -PathType Container)) {
     Fail -Code 2 -Message @("项目根不存在或不是目录：$ProjectRoot")
@@ -142,8 +136,6 @@ $specsRoot = Join-Path $ProjectRoot 'specs'
 $changesRoot = Join-Path $specsRoot 'changes'
 $changeDir = Join-Path $changesRoot $ChangeId
 $tasksDir = Join-Path $changeDir 'tasks'
-$contractRoot = Join-Path $specsRoot 'contract'
-$domainDir = Join-Path $contractRoot $domain
 
 $requirementSource = $null
 $requirementTarget = $null
@@ -160,7 +152,7 @@ if ($WithRequirement) {
     $requirementTarget = Join-Path $changeDir 'requirement.md'
     try {
         $text = [System.IO.File]::ReadAllText($requirementSource, [System.Text.Encoding]::UTF8)
-        $requirementContent = Convert-TemplateContent -Text $text -ChangeId $ChangeId -Domain $domain -Today (Get-Date -Format 'yyyy-MM-dd')
+        $requirementContent = Convert-TemplateContent -Text $text -ChangeId $ChangeId -CategoryCode $categoryCode -Today (Get-Date -Format 'yyyy-MM-dd')
     } catch {
         Fail -Code 2 -Message @("读取或处理需求模板失败：$($_.Exception.Message)")
     }
@@ -175,14 +167,6 @@ if (-not $WhatIf) {
     }
     if (Test-Path -LiteralPath $changeDir) {
         $conflicts.Add("变更目录已存在：$changeDir")
-    }
-    if ($NewDomain) {
-        if (Test-Path -LiteralPath $contractRoot -PathType Leaf) {
-            $conflicts.Add("路径已被文件占用：$contractRoot")
-        }
-        if (Test-Path -LiteralPath $domainDir) {
-            $conflicts.Add("域目录已存在：$domainDir")
-        }
     }
     if ($WithRequirement -and (Test-Path -LiteralPath $requirementTarget)) {
         $conflicts.Add("目标文件已存在：$requirementTarget")
@@ -199,13 +183,9 @@ $dirsToCreate = [System.Collections.Generic.List[string]]::new()
 foreach ($dir in @($specsRoot, $changesRoot, $changeDir, $tasksDir)) {
     $dirsToCreate.Add($dir)
 }
-if ($NewDomain) {
-    $dirsToCreate.Add($contractRoot)
-    $dirsToCreate.Add($domainDir)
-}
 
 if ($WhatIf) {
-    Write-Output "变更号：$ChangeId（域代码 $domain）"
+    Write-Output "变更号：$ChangeId（分类代码 $categoryCode）"
     Write-Output "项目根：$ProjectRoot"
     foreach ($dir in $dirsToCreate) { Write-Output "[目录] $dir" }
     if ($WithRequirement) {
@@ -249,13 +229,6 @@ try {
                     Move-CreatedTree -Source $changesRoot -DestParent (Join-Path $quarantine 'specs')
                 } elseif (Test-Path -LiteralPath $changeDir) {
                     Move-CreatedTree -Source $changeDir -DestParent (Join-Path $quarantine 'specs\changes')
-                }
-                if ($NewDomain) {
-                    if ($createdDirs -contains $contractRoot) {
-                        Move-CreatedTree -Source $contractRoot -DestParent (Join-Path $quarantine 'specs')
-                    } elseif (Test-Path -LiteralPath $domainDir) {
-                        Move-CreatedTree -Source $domainDir -DestParent (Join-Path $quarantine 'specs\contract')
-                    }
                 }
             }
 

@@ -12,7 +12,7 @@
 
 | 列名 | 必填 | 取值口径 |
 |---|---|---|
-| 设计编号 | 是 | `OFF-<域>-<三位序号>`，域内唯一 |
+| 设计编号 | 是 | `OFF-<分类代码>-<三位序号>`，项目内唯一 |
 | 缓存对象 | 是 | 实体名与作用范围（列表、详情、草稿），一对象一行 |
 | 存储结构 | 是 | 库名、表名与键格式，写版本号；键格式写成 `键名:取值` |
 | 缓存版本 | 是 | 结构版本号与升级动作，版本不一致时的清空或迁移策略 |
@@ -21,7 +21,7 @@
 | 离线时长上限 | 是 | 允许离线的小时数，超限后的动作 |
 | 合并规则 | 是 | 去重键、优先级、冲突解决与重放顺序四项，与类型定义与接口签名一致 |
 | 网络档位 | 是 | 可用、2G、3G、4G、断网五档，写带宽、时延与丢包率参数 |
-| 判定值 | 是 | 每档的判定值，例如首屏可用秒数、重连成功率；三档参数到五档条件的映射写 `specs/contract/<域代码>/test.md` 的「真机与端到端说明」节 |
+| 判定值 | 是 | 每档的判定值，例如首屏可用秒数、重连成功率；三档参数到五档条件的映射写测试角色树（入口 `specs/contract/test/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-test.md`）的「层级」与「证据」节 |
 | 测量命令 | 是 | 复跑命令与样本量；无脚本时写人工步骤与记录格式 |
 | 完成确认 | 是 | 离线收敛结论由测试 owner 自证，前端复核 |
 
@@ -36,7 +36,7 @@
 | 合并规则 | 去重键 `(sessionId, seq)`；服务端优先；整条覆盖；按 `seq` 升序重放 |
 | 网络档位 | 4G：10 Mbps / 50 ms / 0.1%；3G：1.5 Mbps / 300 ms / 0.5%；2G：250 kbps / 800 ms / 2%；断网：0 |
 | 判定值 | 4G 首屏 ≤1s；3G ≤3s；2G 显示骨架不超 5s；断网可读缓存列表并在恢复后 10s 内同步 |
-| 测量命令 | `node scripts/measure-net.mjs --mode latency --target 127.0.0.1:9000 --count 20 --threshold p95=<该档判定毫秒> --out docs/testing/measure-net-<TC 编号>-<档位>-latency-<YYYYMMDD-HHmm>.json`；丢包用 `--mode loss --count 50 --threshold loss=<该档上限>`，吞吐用 `--mode bandwidth --size 65536 --timeout 15000 --threshold mbps>=<约定值>`；9000 为注入代理监听端口示例，档位与判定值按 `specs/contract/<域代码>/test.md` 的「真机与端到端说明」节取值，不再人工按 DevTools Network 节流记录 |
+| 测量命令 | `node scripts/measure-net.mjs --mode latency --target 127.0.0.1:9000 --count 20 --threshold p95=<该档判定毫秒> --out docs/testing/measure-net-<TC 编号>-<档位>-latency-<YYYYMMDD-HHmm>.json`；丢包用 `--mode loss --count 50 --threshold loss=<该档上限>`，吞吐用 `--mode bandwidth --size 65536 --timeout 15000 --threshold mbps>=<约定值>`；9000 为注入代理监听端口示例，档位与判定值按测试角色树（入口 `specs/contract/test/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-test.md`）的「层级」与「证据」节取值，不再人工按 DevTools Network 节流记录 |
 
 ## 4 与规则、脚本的引用
 

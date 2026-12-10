@@ -10,14 +10,13 @@
 
 ## 3 输入与输出
 
-阶段一读 `specs/changes/<CHG-ID>/tech.md`、涉及侧的 `frontend.md` 或 `backend.md` 与长期测试 spec `specs/contract/<域代码>/test.md`，产出 `specs/changes/<CHG-ID>/test.md`，按核心文件的三部分骨架写。阶段二读 `test.md` 与构建产物，产出端到端用例文件与 `docs/testing/E2E-<CHG-ID>-<YYYYMMDD>.md`。阶段三读本次变更 spec、验收报告与长期测试 spec，回写 `specs/contract/<域代码>/test.md`。
+阶段一读 `specs/changes/<CHG-ID>/tech.md`、涉及侧的 `frontend.md` 或 `backend.md`，读测试角色树入口 `specs/contract/test/INDEX.md` 与相关功能分类的 `INDEX.md`、功能点文件，产出 `specs/changes/<CHG-ID>/test.md`，按 `docs/framework/templates/change/test.md` 的三部分写。阶段二读 `test.md` 与构建产物，产出端到端用例文件与 `docs/testing/E2E-<CHG-ID>-<YYYYMMDD>.md`。阶段三读本次变更 spec、验收报告与测试角色树，回写测试角色树的各级 `INDEX.md` 与功能点文件。
 
 规范入口：
 
-- 核心对应节：`docs/framework/FRAMEWORK-FLOW.md` 第六节阶段一第 4 条「测试 spec」、第七节阶段二第 3 条「测试」与第八节阶段三第 2 条「回写长期测试 spec」。
 - 本角色模板：`docs/framework/templates/change/test.md`。
-- 本角色域规范：`docs/framework/domains/testing.md` 的「四层职责边界」「验收标准接收与用例设计」「不稳定用例」「缺陷分级与修复」「证据」五节。
-- 长期 spec 模板：`docs/framework/templates/long-term/test.md`。
+- 本角色细则：`docs/framework/domains/testing.md` 的「四层职责边界」「验收标准接收与用例设计」「不稳定用例」「缺陷分级与修复」「证据」五节。
+- 长期 spec 模板：`docs/framework/templates/long-term/` 下与文件类型对应的角色 INDEX、分类 INDEX 与功能点文件模板。
 
 ## 4 工作方式
 
@@ -27,7 +26,7 @@
 
 - 每条用例写前置数据、操作、期望三句，三句各一行，缺一句不执行；前置数据写具体值、构造方式与清理方式。
 - 一条用例只对应一条断言，多个断言拆成多条用例；用例标题写「条件 + 期望」，并带验收标准编号。
-- 期望写可观察结果与产物路径，不写「功能正常」「符合预期」；不用「正常」「异常」当用例分类名，分类按输入域或状态命名。
+- 期望写可观察结果与产物路径，不写「功能正常」「符合预期」；不用「正常」「异常」当用例分类名，分类按输入类别或状态命名。
 - 至少覆盖边界值、空值与非法输入三类；失败项写用例编号、实际结果与一句原因。
 - 覆盖率只算单元与集成两组，端到端只要求全过，不并入覆盖率。
 
@@ -47,7 +46,7 @@
 ## 6 边界
 
 - 不改业务代码，不用改实现的方式让用例通过。
-- 不改任何 spec 正文，不改验收报告。
+- 不改变更 spec 与别的角色树正文，不改验收报告；本角色只在阶段三回写测试角色树。
 - 不删减既有用例或放宽断言来消除失败。
 - 不把未执行、跳过、环境不可达写成通过。
 - 不替前端或后端判断实现方案，不代写任务详情。
@@ -55,4 +54,4 @@
 
 ## 7 冲突处理
 
-本文件与 `FRAMEWORK-FLOW.md` 冲突时以 `FRAMEWORK-FLOW.md` 为准。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。
+发现本文件与核心规范不一致时，停下报 Lead，由维护者按核心裁决；执行角色不读核心文件。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。

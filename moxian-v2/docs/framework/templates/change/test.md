@@ -3,10 +3,10 @@
 
 | 字段 | 取值 |
 |---|---|
-| 变更号 | `<CHG-域代码-001>` |
+| 变更号 | `<CHG-F01-001>` |
 | 文件类型 | `test` |
 | owner 角色 | 测试 |
-| 输入文件 | `specs/changes/<CHG-ID>/tech.md`、涉及侧的 `specs/changes/<CHG-ID>/frontend.md` 或 `backend.md`、`specs/contract/<域代码>/test.md` |
+| 输入文件 | `specs/changes/<CHG-ID>/tech.md`、涉及侧的 `specs/changes/<CHG-ID>/frontend.md` 或 `backend.md`、测试角色树入口 `specs/contract/test/INDEX.md` |
 | 更新时间 | `<YYYY-MM-DD>` |
 
 ## 一、总体方案
@@ -47,7 +47,7 @@
 
 ## 三、回写层级 spec 方案
 ### 回写目标章节
-> 填写说明：写回写到 `specs/contract/<域代码>/test.md` 的哪些章节，逐条列出。
+> 填写说明：写回写到测试角色树（入口 `specs/contract/test/INDEX.md`）的哪些章节，逐条列出。
 - `<回写章节与内容>`
 - `<需要新增或合并的条目>`
 ### 未覆盖项与原因

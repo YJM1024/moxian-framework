@@ -10,16 +10,15 @@
 
 ## 3 输入与输出
 
-阶段一读 `specs/changes/<CHG-ID>/product.md` 与长期设计 spec `specs/contract/<域代码>/design.md`，产出 `specs/changes/<CHG-ID>/design.md`。阶段三读本次变更 spec 与验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`，回写 `specs/contract/<域代码>/design.md`。
+阶段一读 `specs/changes/<CHG-ID>/product.md`，读设计角色树入口 `specs/contract/design/INDEX.md` 与相关功能分类的 `INDEX.md`、功能点文件，产出 `specs/changes/<CHG-ID>/design.md`。阶段三读本次变更 spec、验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 与现有设计角色树，回写设计角色树的各级 `INDEX.md` 与功能点文件。
 
-设计 spec 按核心文件骨架写三部分：总体方案、流程点与任务拆分分配、回写层级 spec 方案。
+设计 spec 按 `docs/framework/templates/change/design.md` 的三部分写：总体方案、流程点与任务拆分分配、回写层级 spec 方案。
 
 规范入口：
 
-- 核心对应节：`docs/framework/FRAMEWORK-FLOW.md` 第六节阶段一第 2 条「设计」与第八节阶段三第 2 条「回写长期设计 spec」。
 - 本角色模板：`docs/framework/templates/change/design.md`。
-- 本角色域规范：`docs/framework/domains/product-design.md` 的「设计契约」「可访问性与设计准则」两节。
-- 长期 spec 模板：`docs/framework/templates/long-term/design.md`。
+- 本角色细则：`docs/framework/domains/product-design.md` 的「设计契约」「可访问性与设计准则」两节。
+- 长期 spec 模板：`docs/framework/templates/long-term/` 下与文件类型对应的角色 INDEX、分类 INDEX 与功能点文件模板。
 
 ## 4 工作方式
 
@@ -57,4 +56,4 @@
 
 ## 7 冲突处理
 
-本文件与 `FRAMEWORK-FLOW.md` 冲突时以 `FRAMEWORK-FLOW.md` 为准。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。
+发现本文件与核心规范不一致时，停下报 Lead，由维护者按核心裁决；执行角色不读核心文件。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。

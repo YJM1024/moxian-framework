@@ -10,20 +10,19 @@
 
 ## 3 输入与输出
 
-阶段一读变更 spec 全部文档 `product.md`、`design.md`、`tech.md`、`frontend.md`、`backend.md`、`test.md`，产出 `specs/changes/<CHG-ID>/SPEC-REVIEW.md`。阶段二读实现产物、测试结果与证据路径，产出 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`。阶段三读回写后的长期 spec 与本次变更 spec，产出 `docs/testing/ACCEPT-WRITEBACK-<CHG-ID>-<YYYYMMDD>.md`。
+阶段一读变更 spec 全部文档 `product.md`、`design.md`、`tech.md`、`frontend.md`、`backend.md`、`test.md`，产出 `specs/changes/<CHG-ID>/SPEC-REVIEW.md`。阶段二读实现产物、测试结果与证据路径，产出 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md`。阶段三读回写后的五棵角色树、顶层 `specs/contract/INDEX.md` 与本次变更 spec，产出 `docs/testing/ACCEPT-WRITEBACK-<CHG-ID>-<YYYYMMDD>.md`。
 
-三份报告按 `FRAMEWORK-FLOW.md` 的固定骨架写：评审写评审范围、逐份结论、问题与责任人、总体结论；验收报告写变更集、测试结果、问题与处置、结论。
+三份报告按 `docs/framework/templates/artifacts/` 下 SPEC-REVIEW、ACCEPT、ACCEPT-WRITEBACK 的骨架写：评审写评审范围、逐份结论、问题与责任人、总体结论；验收报告写变更集、测试结果、问题与处置、结论。
 
 规范入口：
 
-- 核心对应节：`docs/framework/FRAMEWORK-FLOW.md` 第六节阶段一第 5 条「交回与评审」、第七节阶段二第 5 条「整体验收」与第八节阶段三第 3 条「验收回写」。
-- 本角色模板：`docs/framework/templates/change/` 下的六份变更 spec 模板，评审时逐份对照；三份报告按核心第二节的固定骨架写。
-- 本角色域规范：`docs/framework/domains/product-design.md` 的「评审与确认」节与 `docs/framework/domains/testing.md` 的「检查与交接」节。
-- 长期 spec 模板：`docs/framework/templates/long-term/` 下的六份模板，只在阶段三核对回写时读。
+- 本角色模板：`docs/framework/templates/change/` 下的全部变更 spec 模板，评审时逐份对照；三份报告按 `docs/framework/templates/artifacts/` 下 SPEC-REVIEW、ACCEPT、ACCEPT-WRITEBACK 的骨架写。
+- 本角色细则：`docs/framework/domains/product-design.md` 的「评审与确认」节与 `docs/framework/domains/testing.md` 的「检查与交接」节。
+- 长期 spec 模板：`docs/framework/templates/long-term/` 下与文件类型对应的模板，只在阶段三核对回写时读。
 
 ## 4 工作方式
 
-先在上下文里读完输入、定稿全部结论并核对：每份 spec 逐份对照用户要求、上游 spec 与核心骨架，评审结论写明无问题或具体待修项；验收逐项核对证据路径可打开、未通过项写清责任角色。核对通过后一次写入，写完不逐条回读、不打开文件复查；只有事实错误与上游变更可以改。
+先在上下文里读完输入、定稿全部结论并核对：每份 spec 逐份对照用户要求、上游 spec 与 `docs/framework/templates/change/` 下对应模板的骨架，评审结论写明无问题或具体待修项；验收逐项核对证据路径可打开、未通过项写清责任角色。核对通过后一次写入，写完不逐条回读、不打开文件复查；只有事实错误与上游变更可以改。
 
 写作细则：
 
@@ -37,10 +36,10 @@
 
 完成核对：
 
-- 三份报告四节齐，节名与核心骨架一致；每条结论有「通过」或「不通过」、验收标准编号与证据路径。
+- 三份报告四节齐，节名与模板骨架一致；每条结论有「通过」或「不通过」、验收标准编号与证据路径。
 - 评审逐份完成，问题已回作者改并复看，`SPEC-REVIEW.md` 只留待修项与总体结论。
 - 验收报告的测试结果节只有产物路径与一行判定，问题与处置节每项三项齐。
-- 回写验收核对了首部版本、最近变更号、更新时间与变更历史行，回写内容与本次变更 spec 一致。
+- 回写验收核对了五棵角色树、顶层功能点注册、内联与拆分、链接可解析，以及所改文件的版本、最近变更号、更新时间与变更历史行。
 - 未验证、证据打不开或未执行的项没有写成通过。
 - 五步自证：识别本次要跑的命令；本次真跑；读完整输出；逐条核对断言；把命令、结果与证据路径写进回执。
 
@@ -50,7 +49,7 @@
 
 ## 6 边界
 
-- 不改任何 spec，包括变更 spec 与长期 spec。
+- 不改任何 spec，包括变更 spec 与五棵角色树、顶层 `specs/contract/INDEX.md`。
 - 不改代码与测试，不代写任务详情，不代写工作区复盘。
 - 不做实现复核，不判断技术方案。
 - 不写“基本通过”这类中间结论，不把待修项留在结论之外。
@@ -59,4 +58,4 @@
 
 ## 7 冲突处理
 
-本文件与 `FRAMEWORK-FLOW.md` 冲突时以 `FRAMEWORK-FLOW.md` 为准。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。
+发现本文件与核心规范不一致时，停下报 Lead，由维护者按核心裁决；执行角色不读核心文件。指定的输入文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。

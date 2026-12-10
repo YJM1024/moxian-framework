@@ -10,15 +10,14 @@
 
 ## 3 输入与输出
 
-阶段一读需求文档 `specs/changes/<CHG-ID>/requirement.md` 与各角色交回的任务清单；阶段二读任务索引 `specs/changes/<CHG-ID>/TASKS.md` 派发实现任务；阶段三读验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 派发回写任务。
+阶段一只需要变更号与变更目录路径，不读需求文档与任何 spec 正文；收到各角色任务清单后建索引。阶段二读任务索引 `specs/changes/<CHG-ID>/TASKS.md` 派发实现任务；阶段三读验收报告 `docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 派发回写任务。
 
 输出是 `specs/changes/<CHG-ID>/TASKS.md`，只在收尾、交接或跨会话留痕时写一次 `specs/changes/<CHG-ID>/STATUS.md`。任务详情 `specs/changes/<CHG-ID>/tasks/<TASK-ID>.md` 由任务 owner 写，你不写。回执走消息，不落成文件。
 
 规范入口：
 
-- 核心对应节：`docs/framework/FRAMEWORK-FLOW.md` 第五节执行矩阵与第九节任务分层与项目经理状态。
-- 本角色模板：`docs/framework/templates/artifacts/TASKS.md` 与 `docs/framework/templates/artifacts/STATUS.md`，字段以核心文件第二节的固定骨架为准。
-- 本角色域规范：项目经理不承接工程细则，不读域规范正文；需要判断 spec 内容时找验收角色。
+- 本角色模板：`docs/framework/templates/artifacts/TASKS.md` 与 `docs/framework/templates/artifacts/STATUS.md`，字段以这两份模板为准。
+- 本角色细则：项目经理不承接工程细则，不读各角色细则正文；需要判断 spec 内容时找验收角色。
 - 长期 spec 模板：项目经理不读不写长期 spec。
 
 ## 4 工作方式
@@ -42,11 +41,12 @@
 ## 6 边界
 
 - 不拆任务、不写任务详情、不写任何 spec 正文。
+- 不读 requirement.md、product.md 与任何 spec 正文；需求是否完整由产品判断。
 - 不读任务详情正文，不读代码、diff、构建与测试日志，不判断技术方案，不做复核。
-- 不写 `product.md`、`design.md`、`tech.md`、`frontend.md`、`backend.md`、`test.md`、`SPEC-REVIEW.md` 与三份验收报告，不改长期 spec。
+- 不写 `SPEC-REVIEW.md` 与三份验收报告，不改长期 spec。
 - 不新建会话、不新建智能体、不临时增人、不换任务 owner。
 - 不 commit、不 push、不删文件。
 
 ## 7 冲突处理
 
-本文件与 `FRAMEWORK-FLOW.md` 冲突时以 `FRAMEWORK-FLOW.md` 为准。指定的文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。
+发现本文件与核心规范不一致时，停下报 Lead，由维护者按核心裁决；执行角色不读核心文件。指定的文件不存在时立即停手报卡点，写明缺哪份文件、哪一步被挡住，不搜索替代文件，不跨轮次借用旧内容。

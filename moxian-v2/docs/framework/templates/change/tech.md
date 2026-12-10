@@ -3,10 +3,10 @@
 
 | 字段 | 取值 |
 |---|---|
-| 变更号 | `<CHG-域代码-001>` |
+| 变更号 | `<CHG-F01-001>` |
 | 文件类型 | `tech` |
 | owner 角色 | 架构 |
-| 输入文件 | `specs/changes/<CHG-ID>/product.md`、`specs/changes/<CHG-ID>/design.md`、`specs/contract/<域代码>/frontend.md`、`specs/contract/<域代码>/backend.md` |
+| 输入文件 | `specs/changes/<CHG-ID>/product.md`、`specs/changes/<CHG-ID>/design.md`、前端与后端角色树入口 `specs/contract/frontend/INDEX.md`、`specs/contract/backend/INDEX.md` |
 | 更新时间 | `<YYYY-MM-DD>` |
 
 ## 一、总体方案
@@ -48,14 +48,14 @@
 
 ## 三、回写层级 spec 方案
 ### 回写目标章节
-> 填写说明：写回写到长期 `frontend.md`、`backend.md`、`code-map.md` 的哪些章节，逐条列出。
-- `<长期 frontend.md 的回写章节>`
-- `<长期 backend.md 与 code-map.md 的回写章节>`
+> 填写说明：写回写到前端、后端角色树（入口 `specs/contract/frontend/INDEX.md`、`specs/contract/backend/INDEX.md`）与顶层 `specs/contract/INDEX.md` 的哪些章节，逐条列出。
+- `<前端角色树的回写章节>`
+- `<后端角色树与顶层 INDEX 的回写章节>`
 ### 跨侧契约的长期保留方式
-> 填写说明：写接口、字段与错误契约分别落到哪份长期 spec，两侧如何互相注明，避免两份结论。
+> 填写说明：写接口、字段与错误契约分别落到哪棵角色树，两侧如何互相注明，避免两份结论。
 - `<契约在长期 spec 中的落点>`
 - `<两侧互相注明的方式>`
 ### 回写验收
-> 填写说明：写回写完成后的核对项，检查跨侧契约在两份长期 spec 里一致。
+> 填写说明：写回写完成后的核对项，检查跨侧契约在前端、后端角色树里一致。
 - `<回写验收条目>`
 - `<验收证据位置>`

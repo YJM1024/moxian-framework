@@ -3,7 +3,7 @@
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于核心固定产物清单。
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是单个变更或单个服务的授权策略矩阵，一次变更填一份，覆盖主体属性、资源属性、动作、环境条件、求值顺序与旧角色映射六类。
-落点：`docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 第 2 节测试结果的权限证据行与第 3 节问题与处置；长期结论并入 `specs/contract/<域代码>/backend.md` 的「接口契约索引」与「错误码与错误信封」节。
+落点：`docs/testing/ACCEPT-<CHG-ID>-<YYYYMMDD>.md` 第 2 节测试结果的权限证据行与第 3 节问题与处置；长期结论并入后端角色树（入口 `specs/contract/backend/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-backend.md`）的「接口与字段」与「错误码」节。
 
 ## 1 使用条件
 
