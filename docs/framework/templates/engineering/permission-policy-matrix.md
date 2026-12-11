@@ -3,7 +3,7 @@
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于固定产物。
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是单个变更或单个服务的授权策略矩阵，一次变更填一份，覆盖主体属性、资源属性、动作、环境条件、求值顺序与旧角色映射六类。
-落点：验收回执的证据行写权限证据，问题与处置写进验收回执的下一步行；长期结论并入后端角色树（入口 `specs/contract/backend/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-backend.md`）的「接口与字段」与「错误码」节。
+落点：验收结论消息的证据行写权限证据，问题与处置写进验收结论消息的问题行；长期结论并入后端角色树（入口 `specs/contract/backend/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-backend.md`）的「接口与字段」与「错误码」节。
 
 ## 1 使用条件
 

@@ -3,7 +3,7 @@
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于固定产物。
 版本：v1.0，2026-11-24。状态：active。
 定位：本文件是一个变更或一个页面的本地化检查记录，一次检查填一份，覆盖语言清单、词条键、格式、伪本地化与缺键回退五类。
-落点：验收回执的证据行写本地化检查结果与证据路径，结论写进验收回执的结论行；长期结论并入 `specs/changes/<CHG-ID>/design.md` 与设计角色树（入口 `specs/contract/design/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-design.md`）。
+落点：验收结论消息的证据行写本地化检查结果与证据路径，结论写进验收结论消息的结论行；长期结论并入设计 spec（主文件 `specs/changes/<CHG-ID>/design.md` 与拆分分件）与设计角色树（入口 `specs/contract/design/INDEX.md`）对应功能点文件（模板 `templates/long-term/FP-design.md`）。
 
 ## 1 使用条件
 

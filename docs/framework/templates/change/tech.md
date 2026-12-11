@@ -6,7 +6,7 @@
 | 变更号 | `<CHG-F01-001>` |
 | 文件类型 | `tech` |
 | owner 角色 | 架构 |
-| 输入文件 | `specs/changes/<CHG-ID>/product.md`、`specs/changes/<CHG-ID>/design.md`、前端与后端角色树入口 `specs/contract/frontend/INDEX.md`、`specs/contract/backend/INDEX.md` |
+| 输入文件 | `specs/changes/<CHG-ID>/product.md`、设计 spec（`design.md` 或分件）、前端与后端角色树入口 `specs/contract/frontend/INDEX.md`、`specs/contract/backend/INDEX.md` |
 | 更新时间 | `<YYYY-MM-DD>` |
 
 ## 一、总体方案
@@ -46,7 +46,7 @@
 - `<不涉及的一侧与原因>`
 - `<对涉及一侧的影响>`
 
-## 三、回写层级 spec 方案
+## 三、回写长期 spec 方案
 ### 回写目标章节
 > 填写说明：写回写到前端、后端角色树（入口 `specs/contract/frontend/INDEX.md`、`specs/contract/backend/INDEX.md`）与顶层 `specs/contract/INDEX.md` 的哪些章节，逐条列出。
 - `<前端角色树的回写章节>`

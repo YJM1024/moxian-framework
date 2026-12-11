@@ -344,7 +344,7 @@ SLI 口径写清分子、分母与错误定义：成功率按成功请求数除�
 
 本文件是后端侧的工程细则，不规定阶段顺序、角色分工与派单方式。与 `docs/framework/FRAMEWORK-FLOW.md` 冲突时以核心为准；与 `roles/` 下角色文件冲突时，流程动作以角色文件为准，工程写法以本文件为准。
 
-模板入口：变更后端 spec 用 `templates/change/backend.md`，长期后端 spec 用 `templates/long-term/FP-backend.md`，角色树与分类层用 `templates/long-term/INDEX-*.md`，迁移计划、安全矩阵、SLO、证据索引与缺陷记录等辅助文书用 `templates/artifacts/`。模板固定章节与必填项，本文件只写内容标准，两处不一致时先改模板再改内容。
+模板入口：变更后端 spec 用 `templates/change/backend.md`，长期后端 spec 用 `templates/long-term/FP-backend.md`，角色树与分类层用 `templates/long-term/INDEX-*.md`；迁移计划、安全矩阵、SLO 等辅助文书用 `templates/engineering/`，证据路径写进 AC 的 Script 字段与测试记录，缺陷与根因写进本轮复盘。模板固定章节与必填项，本文件只写内容标准，两处不一致时先改模板再改内容。
 
 角色入口：架构写 spec 与回写见 `roles/arch.md`，后端实现见 `roles/backend.md`，测试与验收分别见 `roles/test.md` 与 `roles/acceptance.md`。
 

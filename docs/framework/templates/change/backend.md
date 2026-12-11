@@ -6,7 +6,7 @@
 | 变更号 | `<CHG-F01-001>` |
 | 文件类型 | `backend` |
 | owner 角色 | 架构 |
-| 输入文件 | `specs/changes/<CHG-ID>/product.md`、`specs/changes/<CHG-ID>/design.md`、`specs/changes/<CHG-ID>/tech.md`、后端角色树入口 `specs/contract/backend/INDEX.md` |
+| 输入文件 | `specs/changes/<CHG-ID>/product.md`、设计 spec（`design.md` 或分件）、`specs/changes/<CHG-ID>/tech.md`、后端角色树入口 `specs/contract/backend/INDEX.md` |
 | 更新时间 | `<YYYY-MM-DD>` |
 
 ## 一、总体方案
@@ -55,7 +55,25 @@
 | 任务 ID | 任务名 | 阶段与步骤 | 输入 | 输出 | 依赖 | 验收标准 |
 |---|---|---|---|---|---|---|
 
-## 三、回写层级 spec 方案
+### 派活信息
+> 填写说明：本节由架构拆开发任务时填，后端按它开工；派单消息只写阶段与步骤，这五项不写进派单消息。每张开发任务在五个小节各写一行，任务 ID 与「开发任务拆分」表一致。
+
+#### 做什么
+- `<TASK-S2-001>：<这张任务要交付的功能，以及不做的部分>`
+
+#### 能改哪些文件（scope）
+- `<TASK-S2-001>：<可写的文件与目录；相邻但不可写的文件>`
+
+#### 怎么算做完
+- `<TASK-S2-001>：<对照产物就能判断的完成条件>`
+
+#### 交什么证据
+- `<TASK-S2-001>：<按四类交付证据写：spec、代码与单元测试和集成测试的执行记录、端到端测试与真机实测记录、测试执行结果；只写本任务会产生的>`
+
+#### 不许做什么
+- `<TASK-S2-001>：<禁止项，例如不改前端代码、不改 spec、不跳过失败用例>`
+
+## 三、回写长期 spec 方案
 ### 回写目标章节
 > 填写说明：写回写到后端角色树（入口 `specs/contract/backend/INDEX.md`）的哪些章节，逐条列出。
 - `<回写章节与内容>`

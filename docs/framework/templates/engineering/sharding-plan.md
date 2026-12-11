@@ -2,7 +2,7 @@
 
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于固定产物。
 版本：v1.0，2026-11-25。状态：active。
-落点：本表随 `specs/changes/<CHG-ID>/` 作为附件存放，与 `engineering/migration-plan.md` 第 3.1 节互相引用；跨分片一致性证据引用进验收回执的证据行。
+落点：本表随 `specs/changes/<CHG-ID>/` 作为附件存放，与 `engineering/migration-plan.md` 第 3.1 节互相引用；跨分片一致性证据引用进验收结论消息的证据行。
 
 ## 1 用途与何时用
 

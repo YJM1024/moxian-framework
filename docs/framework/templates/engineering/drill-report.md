@@ -2,7 +2,7 @@
 
 依据：`docs/framework/FRAMEWORK-FLOW.md`；本文件为条件附件，不属于固定产物。
 版本：v1.0，2026-11-25。状态：active。
-落点：本报告随 `specs/changes/<CHG-ID>/` 作为附件存放，证据路径引用进验收回执的证据行；原 `engineering/runbook.md` 第 6 节的临时记录并入本表，不再单列。
+落点：本报告随 `specs/changes/<CHG-ID>/` 作为附件存放，证据路径引用进验收结论消息的证据行；原 `engineering/runbook.md` 第 6 节的临时记录并入本表，不再单列。
 
 ## 1 用途与何时用
 
